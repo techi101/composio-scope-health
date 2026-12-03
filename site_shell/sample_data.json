@@ -1,0 +1,144 @@
+{
+  "sample": true,
+  "schema_version": 1,
+  "generated_at": "2026-11-29",
+  "title": "Scope health of Composio's managed OAuth toolkits",
+  "summary": {
+    "toolkits_scanned": 120,
+    "tools_scanned": 4321,
+    "candidate_gaps": 17,
+    "validation_sample_size": 10,
+    "confirmed_in_sample": 8,
+    "precision": 0.8,
+    "note": "SAMPLE: fake numbers for layout testing."
+  },
+  "gaps": [
+    {
+      "toolkit": "Fakecal",
+      "toolkit_slug": "fakecal",
+      "toolkit_url": "https://example.com/toolkits/fakecal",
+      "tools_affected": 9,
+      "tools": ["FAKECAL_CREATE_EVENT", "FAKECAL_UPDATE_EVENT", "FAKECAL_DELETE_EVENT", "FAKECAL_MOVE_EVENT", "FAKECAL_QUICK_ADD", "FAKECAL_PATCH_EVENT", "FAKECAL_IMPORT_EVENT", "FAKECAL_ADD_ATTENDEE", "FAKECAL_REMOVE_ATTENDEE"],
+      "scopes_to_add": ["https://example.com/auth/fakecal.events"],
+      "status": "confirmed",
+      "provider_doc_url": "https://example.com/docs/fakecal/events/insert",
+      "provider_doc_label": "events.insert scopes",
+      "rereview_risk": {"level": "medium", "note": "sensitive scope: app verification re-review"}
+    },
+    {
+      "toolkit": "Fakemail",
+      "toolkit_slug": "fakemail",
+      "toolkit_url": "https://example.com/toolkits/fakemail",
+      "tools_affected": 5,
+      "tools": ["FAKEMAIL_SEND", "FAKEMAIL_REPLY", "FAKEMAIL_FORWARD", "FAKEMAIL_DRAFT_SEND", "FAKEMAIL_BATCH_MODIFY"],
+      "scopes_to_add": ["fakemail.modify", "fakemail.send"],
+      "status": "confirmed",
+      "provider_doc_url": "https://example.com/docs/fakemail/scopes",
+      "provider_doc_label": "Fakemail scope list",
+      "rereview_risk": {"level": "high", "note": "restricted scope: annual CASA security assessment"}
+    },
+    {
+      "toolkit": "Faketasks",
+      "toolkit_slug": "faketasks",
+      "toolkit_url": "https://example.com/toolkits/faketasks",
+      "tools_affected": 3,
+      "tools": ["FAKETASKS_CREATE", "FAKETASKS_ASSIGN", "FAKETASKS_ARCHIVE"],
+      "scopes_to_add": ["tasks:write"],
+      "status": "candidate",
+      "provider_doc_url": "https://example.com/docs/faketasks/oauth",
+      "provider_doc_label": "OAuth scopes",
+      "rereview_risk": {"level": "none", "note": "no provider review"}
+    },
+    {
+      "toolkit": "Fakedrive with a deliberately long toolkit name",
+      "toolkit_slug": "fakedrive",
+      "toolkit_url": "https://example.com/toolkits/fakedrive",
+      "tools_affected": 2,
+      "tools": ["FAKEDRIVE_SHARE_FILE", "FAKEDRIVE_TRANSFER_OWNERSHIP_OF_A_VERY_LONG_TOOL_NAME"],
+      "scopes_to_add": ["https://example.com/auth/fakedrive.full.access.with.long.scope.name"],
+      "status": "candidate",
+      "provider_doc_url": "https://example.com/docs/fakedrive/permissions",
+      "provider_doc_label": "permissions.create",
+      "rereview_risk": {"level": "high", "note": "restricted scope: CASA"}
+    },
+    {
+      "toolkit": "Fakechat",
+      "toolkit_slug": "fakechat",
+      "toolkit_url": "https://example.com/toolkits/fakechat",
+      "tools_affected": 1,
+      "tools": ["FAKECHAT_PIN_MESSAGE"],
+      "scopes_to_add": ["pins:write"],
+      "status": "false_positive",
+      "provider_doc_url": "https://example.com/docs/fakechat/pins.add",
+      "provider_doc_label": "pins.add",
+      "rereview_risk": {"level": "low", "note": "app directory re-listing only"}
+    }
+  ],
+  "one_scope_fixes": {
+    "toolkit": "Fakecal",
+    "scope": "fakecal.events",
+    "tools": ["FAKECAL_CREATE_EVENT", "FAKECAL_UPDATE_EVENT", "FAKECAL_DELETE_EVENT", "FAKECAL_MOVE_EVENT", "FAKECAL_QUICK_ADD", "FAKECAL_PATCH_EVENT", "FAKECAL_IMPORT_EVENT", "FAKECAL_ADD_ATTENDEE", "FAKECAL_REMOVE_ATTENDEE"]
+  },
+  "worked_example": {
+    "toolkit": "Fakecal",
+    "tool": "FAKECAL_CREATE_EVENT",
+    "tool_url": "https://example.com/toolkits/fakecal/create-event",
+    "endpoint": {"method": "POST", "path": "/calendars/{calendarId}/events", "url": "https://example.com/docs/fakecal/events/insert"},
+    "provider_doc": {
+      "required_scopes": ["https://example.com/auth/fakecal.events"],
+      "url": "https://example.com/docs/fakecal/events/insert#auth",
+      "label": "Fakecal events.insert: Authorization",
+      "quote": "Requires one of the following OAuth scopes: fakecal.events, fakecal"
+    },
+    "requested_scopes": ["openid", "email", "https://example.com/auth/fakecal.readonly"],
+    "requested_scopes_source": "https://example.com/toolkits/fakecal#auth",
+    "missing_scopes": ["https://example.com/auth/fakecal.events"],
+    "consequence": "Every user who connects through the managed app gets 403 insufficientPermissions on this call.",
+    "evidence_url": "https://example.com/evidence/fakecal-403.png",
+    "note": "SAMPLE: invented example."
+  },
+  "validation": {
+    "summary": "SAMPLE: 10 candidates drawn at random and checked by hand.",
+    "method": "Random sample, provider docs read in full, live call where a test account was available.",
+    "sample_size": 10,
+    "confirmed": 8,
+    "false_positive": 1,
+    "inconclusive": 1,
+    "precision": 0.8,
+    "items": [
+      {"toolkit": "Fakecal", "tool": "FAKECAL_CREATE_EVENT", "result": "confirmed", "note": "403 reproduced with a test account.", "evidence_url": "https://example.com/evidence/1"},
+      {"toolkit": "Fakemail", "tool": "FAKEMAIL_SEND", "result": "confirmed", "note": "Provider docs list send scope as the only option.", "evidence_url": "https://example.com/evidence/2"},
+      {"toolkit": "Fakechat", "tool": "FAKECHAT_PIN_MESSAGE", "result": "false_positive", "note": "A broader scope already requested covers this.", "evidence_url": "https://example.com/evidence/3"},
+      {"toolkit": "Faketasks", "tool": "FAKETASKS_ASSIGN", "result": "inconclusive", "note": "Docs ambiguous; no test account."}
+    ]
+  },
+  "checked_fine": [
+    {"toolkit": "Fakenotes", "tools_scanned": 24, "note": "all scopes present", "url": "https://example.com/toolkits/fakenotes"},
+    {"toolkit": "Fakeboard", "tools_scanned": 61, "url": "https://example.com/toolkits/fakeboard"},
+    {"toolkit": "Fakewiki", "tools_scanned": 12},
+    {"toolkit": "Fakecrm", "tools_scanned": 88, "note": "uses one broad scope"},
+    {"toolkit": "Fakeforms", "tools_scanned": 9}
+  ],
+  "method": [
+    "SAMPLE: list every managed-OAuth toolkit and its requested scopes.",
+    "Map each tool to its provider API endpoint.",
+    "Read the required scopes for that endpoint from the provider's docs.",
+    "Flag tools whose required scopes are not all requested.",
+    "Hand-check a random sample to estimate precision."
+  ],
+  "limits": [
+    "SAMPLE: static check; a scope list can change after the scan date.",
+    "Provider docs can be wrong or list alternatives.",
+    "Validation sample is small, so precision is an estimate."
+  ],
+  "sources": [
+    {"label": "Sample source one", "url": "https://example.com/source-1"},
+    {"label": "Sample source two", "url": "https://example.com/source-2"}
+  ],
+  "author": {
+    "name": "Nitesh Kumar Yadav",
+    "role": "final-year student",
+    "links": [{"label": "Sample link (GitHub)", "url": "https://example.com/github"}]
+  },
+  "disclaimer": "Independent work. Not affiliated with, endorsed by or reviewed by Composio."
+}

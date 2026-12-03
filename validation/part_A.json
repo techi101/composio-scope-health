@@ -1,0 +1,136 @@
+[
+  {
+    "id": 1,
+    "toolkit": "microsoft_power_bi",
+    "tool": "MICROSOFT_POWER_BI_DELETE_WORKSPACE",
+    "result": "confirmed",
+    "endpoint": "DELETE https://api.powerbi.com/v1.0/myorg/groups/{groupId}",
+    "provider_doc_url": "https://learn.microsoft.com/en-us/rest/api/power-bi/groups/delete-group",
+    "doc_quote": "Required Scope: Workspace.ReadWrite.All",
+    "flags": [],
+    "note": "The doc names only Workspace.ReadWrite.All; the managed app has Workspace.Read.All, which does not cover write/delete. The caller must also be a workspace admin, which is a workspace role, not a tenant requirement."
+  },
+  {
+    "id": 8,
+    "toolkit": "microsoft_365",
+    "tool": "MICROSOFT_365_GET_ALL_SITES",
+    "result": "false_positive",
+    "endpoint": "GET /sites/getAllSites",
+    "provider_doc_url": "https://learn.microsoft.com/en-us/graph/api/site-getallsites?view=graph-rest-1.0",
+    "doc_quote": "Delegated (work or school account) | Not supported. | Not supported. ... Application | Sites.Read.All | Sites.ReadWrite.All",
+    "flags": [
+      "delegated_not_supported",
+      "personal_accounts_unsupported"
+    ],
+    "note": "Not a scope gap: getAllSites accepts only application permissions, so no user OAuth token works whatever scopes it holds. Composio's own description already says delegated auth is not supported; the issue is offering the tool on a user-OAuth toolkit at all."
+  },
+  {
+    "id": 10,
+    "toolkit": "microsoft_365",
+    "tool": "MICROSOFT_365_REMOVE_TEAM_MEMBERS",
+    "result": "confirmed",
+    "endpoint": "POST /teams/{team-id}/members/remove",
+    "provider_doc_url": "https://learn.microsoft.com/en-us/graph/api/conversationmember-remove?view=graph-rest-1.0",
+    "doc_quote": "Delegated (work or school account)|TeamMember.ReadWrite.All|Not available.",
+    "flags": [
+      "admin_or_enterprise_only",
+      "personal_accounts_unsupported"
+    ],
+    "note": "The only accepted delegated permission is TeamMember.ReadWrite.All, which the managed app does not list. The Graph permissions reference marks it AdminConsentRequired: Yes for delegated, so a tenant admin must consent either way."
+  },
+  {
+    "id": 13,
+    "toolkit": "microsoft_365",
+    "tool": "MICROSOFT_365_GET_LIST_ITEM_VERSION",
+    "result": "confirmed",
+    "endpoint": "GET /sites/{site-id}/lists/{list-id}/items/{item-id}/versions/{version-id}",
+    "provider_doc_url": "https://learn.microsoft.com/en-us/graph/api/listitemversion-get?view=graph-rest-1.0",
+    "doc_quote": "Delegated (work or school account) | Sites.Read.All | Sites.ReadWrite.All",
+    "flags": [
+      "personal_accounts_unsupported"
+    ],
+    "note": "Only Sites.Read.All or Sites.ReadWrite.All are accepted and neither is in the managed scope list (Files.* scopes are not listed as alternatives). Sites.Read.All delegated does not need admin consent, so adding it is a simple fix."
+  },
+  {
+    "id": 17,
+    "toolkit": "zoom",
+    "tool": "ZOOM_LIST_PAST_MEETING_INSTANCES",
+    "result": "confirmed",
+    "endpoint": "GET /past_meetings/{meetingId}/instances",
+    "provider_doc_url": "https://developers.zoom.us/docs/api/meetings/#tag/meetings/GET/past_meetings/{meetingId}/instances",
+    "doc_quote": "Scopes : meeting:read:admin , meeting:read Granular Scopes : meeting:read:list_past_instances , meeting:read:list_past_instances:admin",
+    "flags": [],
+    "note": "The managed app uses granular scopes and has meeting:read:meeting and meeting:read:list_meetings but not meeting:read:list_past_instances (or the classic meeting:read). Zoom documents no implication between different granular scopes."
+  },
+  {
+    "id": 18,
+    "toolkit": "google_classroom",
+    "tool": "GOOGLE_CLASSROOM_COURSES_ANNOUNCES_ADD_ON_ATTACHS_DELETE",
+    "result": "confirmed",
+    "endpoint": "DELETE /v1/courses/{courseId}/announcements/{itemId}/addOnAttachments/{attachmentId}",
+    "provider_doc_url": "https://developers.google.com/workspace/classroom/reference/rest/v1/courses.announcements.addOnAttachments/delete",
+    "doc_quote": "Requires the following OAuth scope: https://www.googleapis.com/auth/classroom.addons.teacher",
+    "flags": [],
+    "note": "Only classroom.addons.teacher is accepted (also confirmed in the Classroom discovery doc) and the managed app lacks it. The doc adds that the method 'Requires the add-on to have been the original creator of the attachment', so even with the scope it only works for attachments that add-on created."
+  },
+  {
+    "id": 24,
+    "toolkit": "microsoft_power_bi",
+    "tool": "MICROSOFT_POWER_BI_GET_PAGES",
+    "result": "false_positive",
+    "endpoint": "GET https://api.powerbi.com/v1.0/myorg/groups/{groupId}/reports/{reportId}/pages",
+    "provider_doc_url": "https://learn.microsoft.com/en-us/rest/api/power-bi/reports/get-pages-in-group",
+    "doc_quote": "Required Scope: Report.ReadWrite.All or Report.Read.All",
+    "flags": [],
+    "note": "The doc accepts either scope and the managed app has Report.Read.All. Composio's metadata lists the two as separate (all-required) items when the doc says 'or', which caused the false flag."
+  },
+  {
+    "id": 26,
+    "toolkit": "discord",
+    "tool": "DISCORD_GET_BATCH_APPLICATION_COMMAND_PERMISSIONS",
+    "result": "false_positive",
+    "endpoint": "GET /applications/{application.id}/guilds/{guild.id}/commands/permissions",
+    "provider_doc_url": "https://docs.discord.com/developers/interactions/application-commands#get-guild-application-command-permissions",
+    "doc_quote": "For authorization, all endpoints take either a bot token or client credentials token for your application",
+    "flags": [
+      "delegated_not_supported"
+    ],
+    "note": "The applications.commands.permissions.update scope is documented only for the PUT edit endpoint; the GET needs a bot or client-credentials token, not that user scope. Composio's metadata (and its 'Bot tokens will error' description) attaches the edit scope to a read call, so this is a metadata error, not a managed-app scope gap."
+  },
+  {
+    "id": 31,
+    "toolkit": "outlook",
+    "tool": "OUTLOOK_LIST_GROUP_THREADS",
+    "result": "confirmed",
+    "endpoint": "GET /groups/{id}/threads",
+    "provider_doc_url": "https://learn.microsoft.com/en-us/graph/api/group-list-threads?view=graph-rest-1.0",
+    "doc_quote": "Delegated (work or school account) | Group-Conversation.Read.All | Group-Conversation.ReadWrite.All, Group.Read.All, Group.ReadWrite.All",
+    "flags": [
+      "admin_or_enterprise_only",
+      "personal_accounts_unsupported"
+    ],
+    "note": "None of the four accepted permissions is in the managed Outlook scope list (Mail.* and Chat.ReadWrite are not alternatives). The permissions reference marks Group-Conversation.Read.All AdminConsentRequired: Yes for delegated."
+  },
+  {
+    "id": 32,
+    "toolkit": "zoom",
+    "tool": "ZOOM_UPDATE_ZRA_CONVERSATION_HOST",
+    "result": "confirmed",
+    "endpoint": "PATCH /zra/conversations/{conversationId}/update_host",
+    "provider_doc_url": "https://developers.zoom.us/docs/api/iq/",
+    "doc_quote": "Scopes : iq_conversation:write:admin , iq_conversation:write Granular Scopes : zra:update:conversation_host , zra:update:conversation_host:admin",
+    "flags": [],
+    "note": "No zra:* or iq_conversation:* scope is in the managed list. The same scopes apply to the deprecated /iq/conversations/{conversationId}/update_host path; ZRA is a separate Zoom product, but the doc section read does not state a plan requirement, so no plan flag is set."
+  },
+  {
+    "id": 33,
+    "toolkit": "microsoft_power_bi",
+    "tool": "MICROSOFT_POWER_BI_GET_GOALS_STATUS_RULES",
+    "result": "false_positive",
+    "endpoint": "GET https://api.powerbi.com/v1.0/myorg/groups/{groupId}/scorecards({scorecardId})/goals({goalId})/statusRules",
+    "provider_doc_url": "https://learn.microsoft.com/en-us/rest/api/power-bi/goals-status-rules(preview)/get",
+    "doc_quote": "Required Scope: Dataset.Read.All or Dataset.ReadWrite.All",
+    "flags": [],
+    "note": "The doc accepts either scope and the managed app has Dataset.Read.All. As with row 24, Composio's metadata turns an 'or' into two required items."
+  }
+]

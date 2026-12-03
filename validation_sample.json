@@ -1,0 +1,1275 @@
+[
+ {
+  "id": 1,
+  "toolkit": "microsoft_power_bi",
+  "tool": "MICROSOFT_POWER_BI_DELETE_WORKSPACE",
+  "tool_name": "Delete Workspace",
+  "description": "Deletes the specified workspace. Use this action when you need to permanently remove a Power BI workspace. This action is irreversible — once deleted, the workspace and all its content (reports, dashboards, datasets) cannot be recovered. Required Scope: Workspace.ReadWrite.All",
+  "requirements": [
+   "Workspace.ReadWrite.All"
+  ],
+  "missing": [
+   "Workspace.ReadWrite.All"
+  ],
+  "managed_app_scopes": [
+   "https://analysis.windows.net/powerbi/api/Content.Create",
+   "https://analysis.windows.net/powerbi/api/Dashboard.Read.All",
+   "https://analysis.windows.net/powerbi/api/Dataflow.Read.All",
+   "https://analysis.windows.net/powerbi/api/Dataset.Read.All",
+   "https://analysis.windows.net/powerbi/api/Report.Read.All",
+   "https://analysis.windows.net/powerbi/api/Workspace.Read.All",
+   "offline_access"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 2,
+  "toolkit": "productboard",
+  "tool": "PRODUCTBOARD_GET_ENTITIES_V2",
+  "tool_name": "Get Entity V2",
+  "description": "Tool to retrieve a PM entity using the v2 API. Use when you need to fetch details of a specific entity by its UUID. Returns entity data with optional field filtering.",
+  "requirements": [
+   "entities:read"
+  ],
+  "missing": [
+   "entities:read"
+  ],
+  "managed_app_scopes": [
+   "custom_fields:read",
+   "feedback_form_configurations:read",
+   "feedback_forms:create",
+   "initiatives:create",
+   "initiatives:manage",
+   "initiatives:read",
+   "key_results:create",
+   "key_results:manage",
+   "key_results:read",
+   "members_pii:read",
+   "notes:create",
+   "notes:read",
+   "objectives:create",
+   "objectives:manage",
+   "objectives:read",
+   "plugin_integrations:manage",
+   "product_hierarchy_data:create",
+   "product_hierarchy_data:manage",
+   "product_hierarchy_data:read",
+   "releases:create",
+   "releases:manage",
+   "releases:read",
+   "users:manage",
+   "users:read",
+   "users_pii:read"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 3,
+  "toolkit": "greenhouse",
+  "tool": "GREENHOUSE_UPDATE_BLOCKED_SPAM_SOURCE",
+  "tool_name": "Update Greenhouse blocked spam source",
+  "description": "Tool to update the note on an existing entry in the organization's spam blocklist via the Greenhouse Harvest v3 API. Use when you need to change or clear the explanatory note attached to a blocked IP address, CIDR range, email address, or email domain. Only the note is changed; the blocked value and its source_type remain untouched.",
+  "requirements": [
+   "harvest:blocked_spam_sources:update"
+  ],
+  "missing": [
+   "harvest:blocked_spam_sources:update"
+  ],
+  "managed_app_scopes": [
+   "harvest:application_stages:list",
+   "harvest:applications:create",
+   "harvest:applications:list",
+   "harvest:applications:update",
+   "harvest:attachments:create",
+   "harvest:attachments:list",
+   "harvest:candidates:create",
+   "harvest:candidates:list",
+   "harvest:candidates:update",
+   "harvest:demographic_answers:list",
+   "harvest:departments:list",
+   "harvest:eeoc:list",
+   "harvest:interview_kits:list",
+   "harvest:interviews:create",
+   "harvest:interviews:list",
+   "harvest:interviews:update",
+   "harvest:job_posts:create",
+   "harvest:job_posts:list",
+   "harvest:job_posts:update",
+   "harvest:jobs:create",
+   "harvest:jobs:list",
+   "harvest:jobs:update",
+   "harvest:offers:create",
+   "harvest:offers:list",
+   "harvest:offers:update",
+   "harvest:offices:list",
+   "harvest:prospect_pools:list",
+   "harvest:scorecards:list",
+   "harvest:sources:list",
+   "harvest:users:list"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 4,
+  "toolkit": "hubspot",
+  "tool": "HUBSPOT_LIST_CONVERSATION_INBOXES",
+  "tool_name": "List conversation inboxes",
+  "description": "Lists HubSpot conversation inbox resources with cursor pagination.",
+  "requirements": [
+   "conversations.read"
+  ],
+  "missing": [
+   "conversations.read"
+  ],
+  "managed_app_scopes": [
+   "account-info.security.read",
+   "accounting",
+   "cms.domains.read",
+   "cms.domains.write",
+   "content",
+   "crm.export",
+   "crm.import",
+   "crm.lists.read",
+   "crm.lists.write",
+   "crm.objects.companies.read",
+   "crm.objects.companies.write",
+   "crm.objects.contacts.read",
+   "crm.objects.contacts.write",
+   "crm.objects.custom.read",
+   "crm.objects.deals.read",
+   "crm.objects.deals.write",
+   "crm.objects.marketing_events.read",
+   "crm.objects.marketing_events.write",
+   "crm.objects.owners.read",
+   "crm.objects.quotes.read",
+   "crm.objects.quotes.write",
+   "crm.schemas.companies.read",
+   "crm.schemas.companies.write",
+   "crm.schemas.contacts.read",
+   "crm.schemas.contacts.write",
+   "crm.schemas.custom.read",
+   "e-commerce",
+   "oauth",
+   "sales-email-read",
+   "settings.users.read",
+   "settings.users.write",
+   "tickets",
+   "timeline"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 5,
+  "toolkit": "prisma",
+  "tool": "PRISMA_DELETE_CONNECTION",
+  "tool_name": "Delete Database Connection",
+  "description": "Permanently delete database connection and revoke API key access. WARNING: This immediately revokes database access for any applications using this connection string. Ensure no critical systems depend on this connection.",
+  "requirements": [
+   "connection:delete"
+  ],
+  "missing": [
+   "connection:delete"
+  ],
+  "managed_app_scopes": [
+   "offline_access",
+   "workspace:admin"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 6,
+  "toolkit": "yandex",
+  "tool": "YANDEX_LIST_GRANTS",
+  "tool_name": "List Counter Grants",
+  "description": "Tool to retrieve the list of permissions (grants) for a Yandex Metrica counter. Use when you need to check who has access to view or manage a counter and their permission levels.",
+  "requirements": [
+   "metrika:read"
+  ],
+  "missing": [
+   "metrika:read"
+  ],
+  "managed_app_scopes": [
+   "login:avatar",
+   "login:birthday",
+   "login:default_phone",
+   "login:email",
+   "login:info"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 7,
+  "toolkit": "greenhouse",
+  "tool": "GREENHOUSE_LIST_PAY_INPUT_RANGES",
+  "tool_name": "List Greenhouse pay input ranges",
+  "description": "Tool to list the pay input ranges configured in a Greenhouse organization via the Harvest v3 API. Pay input ranges are the per-job-post minimum and maximum values for a pay component (e.g. base salary, bonus) referenced by a pay transparency rule. Use when you need to enumerate or look up the published pay ranges for job posts, optionally filtering by ids, pay_input_ids, job_post_ids, or creation/",
+  "requirements": [
+   "harvest:pay_input_ranges:list"
+  ],
+  "missing": [
+   "harvest:pay_input_ranges:list"
+  ],
+  "managed_app_scopes": [
+   "harvest:application_stages:list",
+   "harvest:applications:create",
+   "harvest:applications:list",
+   "harvest:applications:update",
+   "harvest:attachments:create",
+   "harvest:attachments:list",
+   "harvest:candidates:create",
+   "harvest:candidates:list",
+   "harvest:candidates:update",
+   "harvest:demographic_answers:list",
+   "harvest:departments:list",
+   "harvest:eeoc:list",
+   "harvest:interview_kits:list",
+   "harvest:interviews:create",
+   "harvest:interviews:list",
+   "harvest:interviews:update",
+   "harvest:job_posts:create",
+   "harvest:job_posts:list",
+   "harvest:job_posts:update",
+   "harvest:jobs:create",
+   "harvest:jobs:list",
+   "harvest:jobs:update",
+   "harvest:offers:create",
+   "harvest:offers:list",
+   "harvest:offers:update",
+   "harvest:offices:list",
+   "harvest:prospect_pools:list",
+   "harvest:scorecards:list",
+   "harvest:sources:list",
+   "harvest:users:list"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 8,
+  "toolkit": "microsoft_365",
+  "tool": "MICROSOFT_365_GET_ALL_SITES",
+  "tool_name": "Get All SharePoint Sites",
+  "description": "Enumerate SharePoint sites across geographies in the organization using application permissions; delegated user authentication is not supported.",
+  "requirements": [
+   "Sites.Read.All | Sites.ReadWrite.All"
+  ],
+  "missing": [
+   "Sites.Read.All | Sites.ReadWrite.All"
+  ],
+  "managed_app_scopes": [
+   "Calendars.Read",
+   "Calendars.ReadBasic",
+   "Calendars.ReadWrite",
+   "Contacts.Read",
+   "Contacts.ReadWrite",
+   "Files.Read",
+   "Files.Read.All",
+   "Files.ReadWrite",
+   "Files.ReadWrite.All",
+   "Files.ReadWrite.AppFolder",
+   "Mail.Read",
+   "Mail.ReadBasic",
+   "Mail.ReadWrite",
+   "Mail.Send",
+   "MailboxSettings.Read",
+   "MailboxSettings.ReadWrite",
+   "Notes.Create",
+   "Notes.Read",
+   "Notes.ReadWrite",
+   "People.Read",
+   "Tasks.Read",
+   "Tasks.ReadWrite",
+   "User.Read",
+   "User.ReadWrite",
+   "offline_access"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 9,
+  "toolkit": "roam",
+  "tool": "ROAM_GET_SCIM_SCHEMA",
+  "tool_name": "Get SCIM schema",
+  "description": "Retrieves the definition of a specific SCIM 2.0 schema by its unique identifier (URN). This endpoint returns the complete schema definition including all attributes, their types, mutability, and other properties. Common schemas include: - urn:ietf:params:scim:schemas:core:2.0:User (User resource schema) - urn:ietf:params:scim:schemas:core:2.0:Group (Group resource schema) - urn:ietf:params:scim:sc",
+  "requirements": [
+   "user:read",
+   "user:read.email"
+  ],
+  "missing": [
+   "user:read",
+   "user:read.email"
+  ],
+  "managed_app_scopes": [
+   "admin:compliance:read",
+   "chat:read",
+   "chat:send_message",
+   "chat:write",
+   "groups:read",
+   "recordings:read",
+   "transcript:read"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 10,
+  "toolkit": "microsoft_365",
+  "tool": "MICROSOFT_365_REMOVE_TEAM_MEMBERS",
+  "tool_name": "Remove team members",
+  "description": "Remove one or more members from a Microsoft Teams team in bulk, up to 20 per request. Partial failures are returned with individual removal results.",
+  "requirements": [
+   "TeamMember.ReadWrite.All"
+  ],
+  "missing": [
+   "TeamMember.ReadWrite.All"
+  ],
+  "managed_app_scopes": [
+   "Calendars.Read",
+   "Calendars.ReadBasic",
+   "Calendars.ReadWrite",
+   "Contacts.Read",
+   "Contacts.ReadWrite",
+   "Files.Read",
+   "Files.Read.All",
+   "Files.ReadWrite",
+   "Files.ReadWrite.All",
+   "Files.ReadWrite.AppFolder",
+   "Mail.Read",
+   "Mail.ReadBasic",
+   "Mail.ReadWrite",
+   "Mail.Send",
+   "MailboxSettings.Read",
+   "MailboxSettings.ReadWrite",
+   "Notes.Create",
+   "Notes.Read",
+   "Notes.ReadWrite",
+   "People.Read",
+   "Tasks.Read",
+   "Tasks.ReadWrite",
+   "User.Read",
+   "User.ReadWrite",
+   "offline_access"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 11,
+  "toolkit": "hugging_face",
+  "tool": "HUGGING_FACE_DELETE_NETWORK_CIDR_LIST",
+  "tool_name": "Delete network CIDR list",
+  "description": "Tool to delete a network CIDR list entry from Hugging Face Inference Endpoints. Use when you need to remove a CIDR configuration that is no longer needed. This action permanently removes the specified CIDR from the namespace's network configuration.",
+  "requirements": [
+   "inference-endpoints.manage"
+  ],
+  "missing": [
+   "inference-endpoints.manage"
+  ],
+  "managed_app_scopes": [
+   "email",
+   "openid",
+   "profile"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 12,
+  "toolkit": "greenhouse",
+  "tool": "GREENHOUSE_CREATE_APPROVAL_FLOW",
+  "tool_name": "Create Greenhouse approval flow",
+  "description": "Tool to create a multi-step approval flow on a Greenhouse job via the Harvest v3 API. Use when you need to gate a job opening or offer behind one or more tiers of approvers, supplying the job_id, approval_type, whether the tiers resolve sequentially, and the seeded approver_groups. The flow is created with approval_status=pending; offer_candidate flows additionally require the offer_id.",
+  "requirements": [
+   "harvest:approval_flows:create"
+  ],
+  "missing": [
+   "harvest:approval_flows:create"
+  ],
+  "managed_app_scopes": [
+   "harvest:application_stages:list",
+   "harvest:applications:create",
+   "harvest:applications:list",
+   "harvest:applications:update",
+   "harvest:attachments:create",
+   "harvest:attachments:list",
+   "harvest:candidates:create",
+   "harvest:candidates:list",
+   "harvest:candidates:update",
+   "harvest:demographic_answers:list",
+   "harvest:departments:list",
+   "harvest:eeoc:list",
+   "harvest:interview_kits:list",
+   "harvest:interviews:create",
+   "harvest:interviews:list",
+   "harvest:interviews:update",
+   "harvest:job_posts:create",
+   "harvest:job_posts:list",
+   "harvest:job_posts:update",
+   "harvest:jobs:create",
+   "harvest:jobs:list",
+   "harvest:jobs:update",
+   "harvest:offers:create",
+   "harvest:offers:list",
+   "harvest:offers:update",
+   "harvest:offices:list",
+   "harvest:prospect_pools:list",
+   "harvest:scorecards:list",
+   "harvest:sources:list",
+   "harvest:users:list"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 13,
+  "toolkit": "microsoft_365",
+  "tool": "MICROSOFT_365_GET_LIST_ITEM_VERSION",
+  "tool_name": "Get SharePoint List Item Version",
+  "description": "Get a specific SharePoint list item version.",
+  "requirements": [
+   "Sites.Read.All | Sites.ReadWrite.All"
+  ],
+  "missing": [
+   "Sites.Read.All | Sites.ReadWrite.All"
+  ],
+  "managed_app_scopes": [
+   "Calendars.Read",
+   "Calendars.ReadBasic",
+   "Calendars.ReadWrite",
+   "Contacts.Read",
+   "Contacts.ReadWrite",
+   "Files.Read",
+   "Files.Read.All",
+   "Files.ReadWrite",
+   "Files.ReadWrite.All",
+   "Files.ReadWrite.AppFolder",
+   "Mail.Read",
+   "Mail.ReadBasic",
+   "Mail.ReadWrite",
+   "Mail.Send",
+   "MailboxSettings.Read",
+   "MailboxSettings.ReadWrite",
+   "Notes.Create",
+   "Notes.Read",
+   "Notes.ReadWrite",
+   "People.Read",
+   "Tasks.Read",
+   "Tasks.ReadWrite",
+   "User.Read",
+   "User.ReadWrite",
+   "offline_access"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 14,
+  "toolkit": "github",
+  "tool": "GITHUB_LIST_CUSTOM_PROPERTY_VALUES_FOR_ORG_REPOS",
+  "tool_name": "List custom property values for organization repositories",
+  "description": "Lists repositories in an organization with their custom property values. Requires 'Custom properties' organization permission (read).",
+  "requirements": [
+   "admin:org | read:org"
+  ],
+  "missing": [
+   "admin:org | read:org"
+  ],
+  "managed_app_scopes": [
+   "codespace",
+   "gist",
+   "notifications",
+   "project",
+   "repo",
+   "user",
+   "workflow"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 15,
+  "toolkit": "capsule_crm",
+  "tool": "CAPSULE_CRM_GET_CUSTOM_FIELD_DEFINITION",
+  "tool_name": "Get Custom Field Definition",
+  "description": "Tool to get a specific custom field definition by ID from Capsule CRM. Use when you need to retrieve details about a custom field including its type, options, and configuration.",
+  "requirements": [
+   "read",
+   "read write",
+   "read write user_preference"
+  ],
+  "missing": [
+   "read write user_preference"
+  ],
+  "managed_app_scopes": [
+   "read",
+   "write"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 16,
+  "toolkit": "metaads",
+  "tool": "METAADS_CREATE_LEAD_FORM",
+  "tool_name": "Create Lead Form",
+  "description": "Create a persistent lead-generation form owned by a Facebook Page and return its ID. This toolkit does not expose a matching archive or delete action.",
+  "requirements": [
+   "ads_management",
+   "pages_manage_ads",
+   "pages_read_engagement",
+   "pages_show_list"
+  ],
+  "missing": [
+   "pages_manage_ads",
+   "pages_read_engagement",
+   "pages_show_list"
+  ],
+  "managed_app_scopes": [
+   "ads_management",
+   "ads_read",
+   "business_management"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 17,
+  "toolkit": "zoom",
+  "tool": "ZOOM_LIST_PAST_MEETING_INSTANCES",
+  "tool_name": "List past meeting instances",
+  "description": "List UUIDs for ended instances of a meeting, including recurring meeting occurrences. Zoom does not return instances from meetings more than 15 months old.",
+  "requirements": [
+   "meeting:read:list_past_instances:admin | meeting:read:list_past_instances | meeting:read:list_past_instances:master"
+  ],
+  "missing": [
+   "meeting:read:list_past_instances:admin | meeting:read:list_past_instances | meeting:read:list_past_instances:master"
+  ],
+  "managed_app_scopes": [
+   "archiving:read:archived_files",
+   "archiving:read:list_archived_files",
+   "cloud_recording:delete:meeting_transcript",
+   "cloud_recording:read:list_recording_files",
+   "cloud_recording:read:list_recording_registrants",
+   "cloud_recording:read:list_user_recordings",
+   "cloud_recording:read:meeting_transcript",
+   "contact:read:list_contacts",
+   "meeting:read:list_meetings",
+   "meeting:read:list_past_participants",
+   "meeting:read:list_registrants",
+   "meeting:read:meeting",
+   "meeting:read:summary",
+   "meeting:update:meeting",
+   "meeting:write:meeting",
+   "meeting:write:registrant",
+   "user:read:collaboration_device",
+   "user:read:list_collaboration_devices",
+   "user:read:settings",
+   "user:read:user",
+   "webinar:read:list_past_participants",
+   "webinar:read:list_registrants",
+   "webinar:read:list_webinars",
+   "webinar:read:participant",
+   "webinar:read:webinar",
+   "webinar:write:registrant"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 18,
+  "toolkit": "google_classroom",
+  "tool": "GOOGLE_CLASSROOM_COURSES_ANNOUNCES_ADD_ON_ATTACHS_DELETE",
+  "tool_name": "Delete Add-on Attachment",
+  "description": "Tool to delete an add-on attachment from a course announcement. Requires the add-on to have been the original creator of the attachment.",
+  "requirements": [
+   "https://www.googleapis.com/auth/classroom.addons.teacher"
+  ],
+  "missing": [
+   "https://www.googleapis.com/auth/classroom.addons.teacher"
+  ],
+  "managed_app_scopes": [
+   "https://www.googleapis.com/auth/classroom.announcements",
+   "https://www.googleapis.com/auth/classroom.announcements.readonly",
+   "https://www.googleapis.com/auth/classroom.course-work.readonly",
+   "https://www.googleapis.com/auth/classroom.courses.readonly",
+   "https://www.googleapis.com/auth/classroom.coursework.me",
+   "https://www.googleapis.com/auth/classroom.coursework.students",
+   "https://www.googleapis.com/auth/classroom.courseworkmaterials",
+   "https://www.googleapis.com/auth/classroom.courseworkmaterials.readonly",
+   "https://www.googleapis.com/auth/classroom.guardianlinks.me.readonly",
+   "https://www.googleapis.com/auth/classroom.guardianlinks.students.readonly",
+   "https://www.googleapis.com/auth/classroom.push-notifications",
+   "https://www.googleapis.com/auth/classroom.rosters.readonly",
+   "https://www.googleapis.com/auth/classroom.student-submissions.me.readonly",
+   "https://www.googleapis.com/auth/classroom.student-submissions.students.readonly",
+   "https://www.googleapis.com/auth/classroom.topics",
+   "https://www.googleapis.com/auth/classroom.topics.readonly",
+   "https://www.googleapis.com/auth/userinfo.email",
+   "https://www.googleapis.com/auth/userinfo.profile"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 19,
+  "toolkit": "slackbot",
+  "tool": "SLACKBOT_JOIN_AN_EXISTING_CONVERSATION",
+  "tool_name": "Join conversation by channel id",
+  "description": "Joins an existing Slack conversation (public channel, private channel, or multi-person direct message) by its ID, if the authenticated user has permission. Joining an already-joined channel returns a non-fatal no-op response. Private or restricted channel joins may fail with a permission error.",
+  "requirements": [
+   "channels:write"
+  ],
+  "missing": [
+   "channels:write"
+  ],
+  "managed_app_scopes": [
+   "bookmarks:read",
+   "bookmarks:write",
+   "calls:read",
+   "calls:write",
+   "canvases:read",
+   "canvases:write",
+   "channels:history",
+   "channels:join",
+   "channels:manage",
+   "channels:read",
+   "channels:write.invites",
+   "channels:write.topic",
+   "chat:write",
+   "chat:write.customize",
+   "chat:write.public",
+   "dnd:read",
+   "emoji:read",
+   "files:read",
+   "files:write",
+   "groups:history",
+   "groups:read",
+   "groups:write",
+   "groups:write.invites",
+   "groups:write.topic",
+   "im:history",
+   "im:read",
+   "im:write",
+   "im:write.topic",
+   "links:read",
+   "links:write",
+   "mpim:history",
+   "mpim:read",
+   "mpim:write",
+   "mpim:write.topic",
+   "pins:read",
+   "pins:write",
+   "reactions:read",
+   "reactions:write",
+   "remote_files:read",
+   "remote_files:share",
+   "remote_files:write",
+   "team:read",
+   "usergroups:read",
+   "usergroups:write",
+   "users.profile:read",
+   "users:read",
+   "users:read.email",
+   "users:write"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 20,
+  "toolkit": "crowdin",
+  "tool": "CROWDIN_UPDATE_USERS_REPORTS_SETTINGS_TEMPLATES",
+  "tool_name": "Update User Report Settings Template",
+  "description": "Tool to update a user report settings template in Crowdin using JSON Patch operations. Use when modifying template name, currency, unit, or configuration for cost estimation and translation pricing.",
+  "requirements": [
+   "user"
+  ],
+  "missing": [
+   "user"
+  ],
+  "managed_app_scopes": [
+   "project"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 21,
+  "toolkit": "gong",
+  "tool": "GONG_LIST_ALL_COACHING_METRICS_V2_COACHING",
+  "tool_name": "List all coaching metrics  v2 coaching",
+  "description": "List all of the coaching metrics of a manager. When accessed through a Bearer token authorization method, this endpoint requires the scope 'api:coaching:read'.",
+  "requirements": [
+   "api:coaching:read"
+  ],
+  "missing": [
+   "api:coaching:read"
+  ],
+  "managed_app_scopes": [
+   "api:call-outcomes:read",
+   "api:calls:create",
+   "api:calls:read:basic",
+   "api:calls:read:extensive",
+   "api:calls:read:media-url",
+   "api:calls:read:transcript",
+   "api:crm-calls:manual-association:read",
+   "api:crm:get-objects",
+   "api:crm:integration:delete",
+   "api:crm:integration:register",
+   "api:crm:integrations:read",
+   "api:crm:schema",
+   "api:crm:upload",
+   "api:data-privacy:delete",
+   "api:data-privacy:read",
+   "api:digital-interactions:write",
+   "api:engagement-data:write",
+   "api:flows:read",
+   "api:flows:write",
+   "api:integration-settings:write",
+   "api:library:read",
+   "api:logs:read",
+   "api:meetings:integration:status",
+   "api:meetings:user:create",
+   "api:meetings:user:delete",
+   "api:meetings:user:update",
+   "api:permission-profile:read",
+   "api:permission-profile:write",
+   "api:provisioning:read",
+   "api:provisioning:read-write",
+   "api:settings:scorecards:read",
+   "api:settings:trackers:read",
+   "api:stats:interaction",
+   "api:stats:scorecards",
+   "api:stats:user-actions",
+   "api:stats:user-actions:detailed",
+   "api:tasks:read",
+   "api:tasks:write",
+   "api:users:read",
+   "api:workspaces:read"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 22,
+  "toolkit": "reddit",
+  "tool": "REDDIT_SEND_PRIVATE_MESSAGE",
+  "tool_name": "Send private message",
+  "description": "Send a private Reddit message immediately; sending cannot be undone.",
+  "requirements": [
+   "privatemessages"
+  ],
+  "missing": [
+   "privatemessages"
+  ],
+  "managed_app_scopes": [
+   "edit",
+   "flair",
+   "identity",
+   "read",
+   "submit",
+   "vote"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 23,
+  "toolkit": "hubspot",
+  "tool": "HUBSPOT_CREATE_ASSOCIATION",
+  "tool_name": "Create association for object type",
+  "description": "Creates a new custom association definition (schema) for a custom object in HubSpot, specifying how this object type can relate to another object type; this defines the association type itself, not actual record-to-record links. Note: This endpoint requires crm.schemas.custom.write scope and only works with custom objects (not standard HubSpot objects like contacts or companies).",
+  "requirements": [
+   "crm.schemas.custom.write | crm.objects.custom.write"
+  ],
+  "missing": [
+   "crm.schemas.custom.write | crm.objects.custom.write"
+  ],
+  "managed_app_scopes": [
+   "account-info.security.read",
+   "accounting",
+   "cms.domains.read",
+   "cms.domains.write",
+   "content",
+   "crm.export",
+   "crm.import",
+   "crm.lists.read",
+   "crm.lists.write",
+   "crm.objects.companies.read",
+   "crm.objects.companies.write",
+   "crm.objects.contacts.read",
+   "crm.objects.contacts.write",
+   "crm.objects.custom.read",
+   "crm.objects.deals.read",
+   "crm.objects.deals.write",
+   "crm.objects.marketing_events.read",
+   "crm.objects.marketing_events.write",
+   "crm.objects.owners.read",
+   "crm.objects.quotes.read",
+   "crm.objects.quotes.write",
+   "crm.schemas.companies.read",
+   "crm.schemas.companies.write",
+   "crm.schemas.contacts.read",
+   "crm.schemas.contacts.write",
+   "crm.schemas.custom.read",
+   "e-commerce",
+   "oauth",
+   "sales-email-read",
+   "settings.users.read",
+   "settings.users.write",
+   "tickets",
+   "timeline"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 24,
+  "toolkit": "microsoft_power_bi",
+  "tool": "MICROSOFT_POWER_BI_GET_PAGES",
+  "tool_name": "Get Pages from Report",
+  "description": "Returns a list of pages within the specified report from the specified workspace. Use this action when you need to retrieve all pages in a Power BI report to understand the report structure, navigate between pages, or manage report content. This API call can be called by a service principal profile. Required Scope: Report.ReadWrite.All or Report.Read.All",
+  "requirements": [
+   "https://analysis.windows.net/powerbi/api/Report.ReadWrite.All",
+   "https://analysis.windows.net/powerbi/api/Report.Read.All"
+  ],
+  "missing": [
+   "https://analysis.windows.net/powerbi/api/Report.ReadWrite.All"
+  ],
+  "managed_app_scopes": [
+   "https://analysis.windows.net/powerbi/api/Content.Create",
+   "https://analysis.windows.net/powerbi/api/Dashboard.Read.All",
+   "https://analysis.windows.net/powerbi/api/Dataflow.Read.All",
+   "https://analysis.windows.net/powerbi/api/Dataset.Read.All",
+   "https://analysis.windows.net/powerbi/api/Report.Read.All",
+   "https://analysis.windows.net/powerbi/api/Workspace.Read.All",
+   "offline_access"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 25,
+  "toolkit": "hubspot",
+  "tool": "HUBSPOT_CREATE_CAMPAIGN_SPEND_ITEM",
+  "tool_name": "Create campaign spend item",
+  "description": "Records a spend item against a HubSpot marketing campaign.",
+  "requirements": [
+   "marketing.campaigns.write"
+  ],
+  "missing": [
+   "marketing.campaigns.write"
+  ],
+  "managed_app_scopes": [
+   "account-info.security.read",
+   "accounting",
+   "cms.domains.read",
+   "cms.domains.write",
+   "content",
+   "crm.export",
+   "crm.import",
+   "crm.lists.read",
+   "crm.lists.write",
+   "crm.objects.companies.read",
+   "crm.objects.companies.write",
+   "crm.objects.contacts.read",
+   "crm.objects.contacts.write",
+   "crm.objects.custom.read",
+   "crm.objects.deals.read",
+   "crm.objects.deals.write",
+   "crm.objects.marketing_events.read",
+   "crm.objects.marketing_events.write",
+   "crm.objects.owners.read",
+   "crm.objects.quotes.read",
+   "crm.objects.quotes.write",
+   "crm.schemas.companies.read",
+   "crm.schemas.companies.write",
+   "crm.schemas.contacts.read",
+   "crm.schemas.contacts.write",
+   "crm.schemas.custom.read",
+   "e-commerce",
+   "oauth",
+   "sales-email-read",
+   "settings.users.read",
+   "settings.users.write",
+   "tickets",
+   "timeline"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 26,
+  "toolkit": "discord",
+  "tool": "DISCORD_GET_BATCH_APPLICATION_COMMAND_PERMISSIONS",
+  "tool_name": "Get Batch Application Command Permissions",
+  "description": "Retrieves permissions for all commands of an application in a guild. Returns a list of permission objects for each command. Requires OAuth2 Bearer token (Bot tokens will error).",
+  "requirements": [
+   "applications.commands.permissions.update"
+  ],
+  "missing": [
+   "applications.commands.permissions.update"
+  ],
+  "managed_app_scopes": [
+   "connections",
+   "email",
+   "guilds",
+   "guilds.join",
+   "guilds.members.read",
+   "identify",
+   "messages.read",
+   "openid"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 27,
+  "toolkit": "todoist",
+  "tool": "TODOIST_LIST_ARCHIVED_WORKSPACE_PROJECTS",
+  "tool_name": "List Archived Workspace Projects",
+  "description": "Tool to list all archived projects in a workspace. Archived projects are excluded from TODOIST_GET_ALL_PROJECTS; combine both tools when a complete project list is needed. Use when you need to retrieve archived workspace projects with optional filters or pagination.",
+  "requirements": [
+   "data:read"
+  ],
+  "missing": [
+   "data:read"
+  ],
+  "managed_app_scopes": [
+   "data:read_write"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 28,
+  "toolkit": "attio",
+  "tool": "ATTIO_PUT_V2_LISTS_LIST_ENTRIES",
+  "tool_name": "Assert List Entry by Parent",
+  "description": "Tool to create or update a list entry for a given parent record in Attio. If an entry with the specified parent record is found, that entry will be updated. If no such entry is found, a new entry will be created instead. For multiselect attributes, all values will be either created or deleted as necessary to match the list of values supplied in the request.",
+  "requirements": [
+   "list_entry:read-write",
+   "list_configuration:read"
+  ],
+  "missing": [
+   "list_entry:read-write"
+  ],
+  "managed_app_scopes": [
+   "comment:read-write",
+   "list_configuration:read",
+   "list_entry:read",
+   "object_configuration:read",
+   "record_permission:read",
+   "task:read-write",
+   "user_management:read"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 29,
+  "toolkit": "dub",
+  "tool": "DUB_CREATE_DOMAIN",
+  "tool_name": "Create Domain",
+  "description": "Tool to add a domain to a Dub workspace. Use when you need to create a new domain for shortening links. The domain must be verified before it can be used for link shortening.",
+  "requirements": [
+   "domains.write"
+  ],
+  "missing": [
+   "domains.write"
+  ],
+  "managed_app_scopes": [
+   "links.read",
+   "links.write",
+   "user.read"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 30,
+  "toolkit": "productboard",
+  "tool": "PRODUCTBOARD_DELETE_NOTES_V2",
+  "tool_name": "Delete Note V2",
+  "description": "Delete a note by ID using the Productboard v2 API. Returns an empty response on success.",
+  "requirements": [
+   "notes:read",
+   "notes:write",
+   "notes:delete"
+  ],
+  "missing": [
+   "notes:write",
+   "notes:delete"
+  ],
+  "managed_app_scopes": [
+   "custom_fields:read",
+   "feedback_form_configurations:read",
+   "feedback_forms:create",
+   "initiatives:create",
+   "initiatives:manage",
+   "initiatives:read",
+   "key_results:create",
+   "key_results:manage",
+   "key_results:read",
+   "members_pii:read",
+   "notes:create",
+   "notes:read",
+   "objectives:create",
+   "objectives:manage",
+   "objectives:read",
+   "plugin_integrations:manage",
+   "product_hierarchy_data:create",
+   "product_hierarchy_data:manage",
+   "product_hierarchy_data:read",
+   "releases:create",
+   "releases:manage",
+   "releases:read",
+   "users:manage",
+   "users:read",
+   "users_pii:read"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 31,
+  "toolkit": "outlook",
+  "tool": "OUTLOOK_LIST_GROUP_THREADS",
+  "tool_name": "List Outlook group threads",
+  "description": "List conversation threads in a Microsoft 365 group with OData controls.",
+  "requirements": [
+   "Group-Conversation.Read.All"
+  ],
+  "missing": [
+   "Group-Conversation.Read.All"
+  ],
+  "managed_app_scopes": [
+   "Calendars.Read",
+   "Calendars.ReadWrite",
+   "Calendars.ReadWrite.Shared",
+   "Chat.ReadWrite",
+   "Contacts.ReadWrite",
+   "Mail.Read",
+   "Mail.ReadWrite",
+   "Mail.Send",
+   "MailboxSettings.Read",
+   "MailboxSettings.ReadWrite",
+   "User.Read",
+   "offline_access"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 32,
+  "toolkit": "zoom",
+  "tool": "ZOOM_UPDATE_ZRA_CONVERSATION_HOST",
+  "tool_name": "Update ZRA conversation host",
+  "description": "Tool to update the host of a Zoom Revenue Accelerator (ZRA) conversation. Use when you need to transfer conversation ownership to a different user.",
+  "requirements": [
+   "zra:update:conversation_host | zra:update:conversation_host:admin"
+  ],
+  "missing": [
+   "zra:update:conversation_host | zra:update:conversation_host:admin"
+  ],
+  "managed_app_scopes": [
+   "archiving:read:archived_files",
+   "archiving:read:list_archived_files",
+   "cloud_recording:delete:meeting_transcript",
+   "cloud_recording:read:list_recording_files",
+   "cloud_recording:read:list_recording_registrants",
+   "cloud_recording:read:list_user_recordings",
+   "cloud_recording:read:meeting_transcript",
+   "contact:read:list_contacts",
+   "meeting:read:list_meetings",
+   "meeting:read:list_past_participants",
+   "meeting:read:list_registrants",
+   "meeting:read:meeting",
+   "meeting:read:summary",
+   "meeting:update:meeting",
+   "meeting:write:meeting",
+   "meeting:write:registrant",
+   "user:read:collaboration_device",
+   "user:read:list_collaboration_devices",
+   "user:read:settings",
+   "user:read:user",
+   "webinar:read:list_past_participants",
+   "webinar:read:list_registrants",
+   "webinar:read:list_webinars",
+   "webinar:read:participant",
+   "webinar:read:webinar",
+   "webinar:write:registrant"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 33,
+  "toolkit": "microsoft_power_bi",
+  "tool": "MICROSOFT_POWER_BI_GET_GOALS_STATUS_RULES",
+  "tool_name": "Get Goals Status Rules",
+  "description": "Returns status rules of a goal. Use this action when you need to retrieve the status rules configuration for a specific Power BI goal within a scorecard. Status rules determine how goal status is calculated based on conditions (e.g., if actual value > 50% of target, status is \"On track\"). This action supports reading both simple expression-based conditions and complex field comparison conditions. ",
+  "requirements": [
+   "Dataset.Read.All",
+   "Dataset.ReadWrite.All"
+  ],
+  "missing": [
+   "Dataset.ReadWrite.All"
+  ],
+  "managed_app_scopes": [
+   "https://analysis.windows.net/powerbi/api/Content.Create",
+   "https://analysis.windows.net/powerbi/api/Dashboard.Read.All",
+   "https://analysis.windows.net/powerbi/api/Dataflow.Read.All",
+   "https://analysis.windows.net/powerbi/api/Dataset.Read.All",
+   "https://analysis.windows.net/powerbi/api/Report.Read.All",
+   "https://analysis.windows.net/powerbi/api/Workspace.Read.All",
+   "offline_access"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 34,
+  "toolkit": "hugging_face",
+  "tool": "HUGGING_FACE_LIST_SETTINGS_WEBHOOKS",
+  "tool_name": "List Webhooks",
+  "description": "Tool to list all webhooks configured in Hugging Face settings. Use when you need to retrieve webhook configurations for the authenticated user's account.",
+  "requirements": [
+   "webhooks"
+  ],
+  "missing": [
+   "webhooks"
+  ],
+  "managed_app_scopes": [
+   "email",
+   "openid",
+   "profile"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 35,
+  "toolkit": "zoho",
+  "tool": "ZOHO_GET_ORGANIZATION_DETAILS",
+  "tool_name": "Get Zoho CRM Organization Details",
+  "description": "Retrieve identity, locale, currency, contact, and license metadata for the connected Zoho CRM organization.",
+  "requirements": [
+   "ZohoCRM.org.READ | ZohoCRM.org.ALL"
+  ],
+  "missing": [
+   "ZohoCRM.org.READ | ZohoCRM.org.ALL"
+  ],
+  "managed_app_scopes": [
+   "ZohoCRM.modules.ALL",
+   "ZohoCRM.notifications.ALL",
+   "ZohoCRM.settings.ALL",
+   "ZohoCRM.users.ALL"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ },
+ {
+  "id": 36,
+  "toolkit": "github",
+  "tool": "GITHUB_CONFIGURE_OIDC_SUBJECT_CLAIM_TEMPLATE",
+  "tool_name": "Configure OIDC subject claim template",
+  "description": "Sets or updates the OIDC subject claim customization template for an existing GitHub organization by specifying which claims (e.g., 'repo', 'actor') form the OIDC token's subject (`sub`). This action customizes which claim keys are included in the OIDC subject claim for the specified organization. It allows for fine-tuning the content of the subject claim based on organizational needs.",
+  "requirements": [
+   "read:org | write:org"
+  ],
+  "missing": [
+   "read:org | write:org"
+  ],
+  "managed_app_scopes": [
+   "codespace",
+   "gist",
+   "notifications",
+   "project",
+   "repo",
+   "user",
+   "workflow"
+  ],
+  "result": null,
+  "endpoint": null,
+  "provider_doc_url": null,
+  "note": null
+ }
+]

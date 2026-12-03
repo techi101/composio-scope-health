@@ -1,0 +1,10 @@
+[
+ {"toolkit": "outlook", "tool": "OUTLOOK_LIST_TODO_TASKS", "result": "confirmed", "endpoint": "GET /me/todo/lists/{todoTaskListId}/tasks",
+  "provider_doc_url": "https://learn.microsoft.com/en-us/graph/api/todotasklist-list-tasks?view=graph-rest-1.0",
+  "doc_quote": "Delegated (work or school account) | Tasks.Read | Tasks.ReadWrite",
+  "note": "Neither Tasks.Read nor Tasks.ReadWrite is in the managed Outlook app's 12 scopes. Tasks.ReadWrite has delegated admin consent = No in Microsoft's permissions reference. Same finding as the 2 Nov Outlook check."},
+ {"toolkit": "hugging_face", "tool": "read-repos family", "result": "confirmed", "endpoint": "Hub API on private repos",
+  "provider_doc_url": "https://huggingface.co/docs/hub/oauth#currently-supported-scopes",
+  "doc_quote": "read-repos : Read the user's personal repos. ... write-repos : Read and write the user's personal repos. manage-repos : Fully manage the user's personal repos, including creating and deleting them.",
+  "note": "The managed app lists only openid, profile, email. Public repos can still be read without a scope, so read-only tools on public repos may work; private repos and every write tool need these scopes."}
+]

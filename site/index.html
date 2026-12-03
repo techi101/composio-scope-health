@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope Health</title>
+<meta name="description" content="Pick a Composio toolkit and see which of its tools need a scope the managed OAuth app never asks for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f6f6f6; --surface:#ffffff; --ink:#0f0f0f; --ink-2:#55555c; --ink-3:#8b8b93;
+  --rule:#e2e2e2; --rule-2:#cfcfd4;
+  --blue:#0007cd; --blue-soft:#eef0ff;
+  --grant:#0b7a57; --grant-soft:#e5f8f1; --grant-line:#4addb1;
+  --deny:#c42b2b; --deny-soft:#fdeeee; --deny-line:#f0b4b4;
+  --sans:Geist,ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blue);text-underline-offset:2px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.id{font-family:var(--mono);font-size:12.5px}
+
+/* top bar */
+.top{background:var(--surface);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.glyph{width:20px;height:20px;background:var(--blue);display:grid;place-items:center}
+.glyph i{width:8px;height:8px;background:#fff}
+.top small{color:var(--ink-3);font-size:13px}
+
+/* intro */
+.intro{max-width:1240px;margin:0 auto;padding:28px 20px 20px}
+.intro h1{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:0;max-width:34ch}
+.intro p{margin:10px 0 0;color:var(--ink-2);max-width:72ch;font-size:15px}
+
+/* workspace */
+.ws{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;align-items:start}
+.rail{background:var(--surface);border:1px solid var(--rule);border-right:0;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.rail-head{padding:12px 14px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline}
+.rail-head b{font-weight:600}
+.rail-head span{color:var(--ink-3);font-size:12.5px}
+.filter{margin:10px 14px;height:32px;border:1px solid var(--rule-2);padding:0 10px;font:13.5px var(--sans);background:var(--surface);color:var(--ink);border-radius:0}
+.list{overflow:auto;flex:1;padding-bottom:6px}
+.tk{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:8px 14px;cursor:pointer;border-left:3px solid transparent}
+.tk:hover{background:var(--canvas)}
+.tk[aria-current="true"]{background:var(--blue-soft);border-left-color:var(--blue)}
+.tk .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk .ct{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.logo{display:block;object-fit:contain;background:#fff}
+.tk .logo{width:20px;height:20px}
+.tk .bar{display:none}
+.pick{display:none}
+
+.main{background:var(--surface);border:1px solid var(--rule);min-height:600px}
+.mhead{padding:20px 24px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end}
+.mhead h2{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
+.mhead .ttl{display:flex;align-items:center;gap:14px}
+.mhead .ttl .logo{width:40px;height:40px;padding:6px;border:1px solid var(--rule)}
+.mhead .sum{color:var(--ink-2);margin:4px 0 0}
+.mhead .sum b{color:var(--ink);font-weight:600}
+.state{font-size:12.5px;padding:3px 8px;border:1px solid}
+.state.confirmed{color:var(--deny);border-color:var(--deny-line);background:var(--deny-soft)}
+.state.candidate{color:#8a5300;border-color:#f1d29a;background:#fff7e6}
+
+/* consent sheet: the memorable element */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.consent{padding:24px;border-right:1px solid var(--rule);background:linear-gradient(var(--surface),var(--surface))}
+.sheet{border:1px solid var(--rule-2);background:var(--surface);box-shadow:0 1px 0 var(--rule),0 12px 28px -18px rgba(15,15,15,.35)}
+.sheet-top{padding:16px 18px;border-bottom:1px solid var(--rule)}
+.sheet-top .pair{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sheet-top .pair .logo{width:36px;height:36px;padding:5px;border:1px solid var(--rule)}
+.sheet-top .pair .link{width:28px;border-top:1px dashed var(--rule-2)}
+.sheet-top .who{font-weight:600;font-size:15px}
+.sheet-top .who .glyph{width:24px;height:24px}
+.sheet-top p{margin:8px 0 0;color:var(--ink-2);font-size:13.5px}
+.grants{list-style:none;margin:0;padding:8px 0}
+.grants li{display:flex;gap:10px;align-items:flex-start;padding:6px 18px;font-size:13.5px}
+.grants li::before{content:"";flex:none;width:14px;height:14px;margin-top:3px;background:var(--grant-soft);border:1px solid var(--grant-line);
+  -webkit-mask:none}
+.grants li.ok::before{background:var(--grant) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--grant)}
+.grants li.no{color:var(--deny)}
+.grants li .id{flex:1;min-width:0;overflow-wrap:anywhere}
+.grants li .tag{flex:none;font-size:12px;color:var(--deny)}
+.grants li.no:first-of-type{}
+.grants li.no{border-top:0}
+.grants li.ok + li.no,.grants li.more + li.no{margin-top:6px;padding-top:11px;border-top:1px dashed var(--deny-line)}
+.grants li.no::before{background:var(--deny-soft);border:1px solid var(--deny-line)}
+.grants li.no{background:var(--deny-soft)}
+.grants .more{color:var(--ink-3);font-size:13px;padding-left:42px}
+.grants li.more::before{display:none}
+.sheet-foot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;gap:8px;justify-content:flex-end}
+.fake-btn{font-size:13px;padding:6px 14px;border:1px solid var(--rule-2);color:var(--ink-2);background:var(--surface)}
+.fake-btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.caption{color:var(--ink-3);font-size:12.5px;margin:12px 2px 0}
+
+/* refused tools */
+.refused{padding:24px;min-width:0}
+.refused h3{font-size:15px;font-weight:600;margin:0 0 4px}
+.refused .lead{color:var(--ink-2);margin:0 0 16px}
+.grp{border:1px solid var(--rule);margin-bottom:10px}
+.grp-note{color:var(--ink-3);font-size:12.5px;padding:0 14px 10px 34px}
+.grp-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;border:0;background:var(--surface);padding:12px 14px;cursor:pointer}
+.grp-h:hover{background:var(--canvas)}
+.grp-h .sc{font-size:14px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.grp-h .sc .pill{font-family:var(--mono);font-size:12.5px;font-weight:400;background:var(--deny-soft);color:var(--deny);padding:1px 6px;margin-left:2px}
+.grp-h .n{font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.grp-h .n span{font-weight:400;color:var(--ink-3)}
+.grp-h .why{grid-column:1/-1;color:var(--ink-2);font-size:13px}
+.grp ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.grp li{padding:9px 14px 9px 34px;border-top:1px solid var(--rule);color:var(--ink)}
+.grp li:first-child{border-top:0}
+.grp li .tn{min-width:0}
+.grp[data-open="false"] ul{display:none}
+.chev{display:inline-block;margin-right:6px;transition:transform .15s;color:var(--ink-3)}
+.grp[data-open="true"] .chev{transform:rotate(90deg)}
+.evid{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.evid p{margin:0 0 6px}
+
+/* checked */
+.checked{max-width:1240px;margin:0 auto;padding:40px 20px 0}
+.checked h2{font-size:18px;font-weight:600;margin:0 0 6px}
+.checked > p{color:var(--ink-2);margin:0 0 18px;max-width:72ch}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--rule)}
+.cgrid > div{padding:18px 20px;border-left:1px solid var(--rule)}
+.cgrid > div:first-child{border-left:0}
+.cgrid h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.cgrid p,.cgrid li{color:var(--ink-2);font-size:13.5px;margin:0 0 8px}
+.cgrid ol,.cgrid ul{margin:0;padding-left:18px}
+.tally{display:flex;height:8px;margin:4px 0 10px}
+.tally i{display:block;height:100%}
+footer{max-width:1240px;margin:0 auto;padding:28px 20px 48px;color:var(--ink-3);font-size:12.5px}
+footer a{color:var(--ink-2)}
+.err{max-width:1240px;margin:24px auto;padding:16px 20px;color:var(--deny)}
+
+@media (max-width:900px){
+  .ws{grid-template-columns:1fr}
+  .rail{display:none}
+  .pick{display:block;margin:0 0 12px;width:100%;height:40px;border:1px solid var(--rule-2);background:var(--surface);font:15px var(--sans);padding:0 10px;color:var(--ink);border-radius:0}
+  .split{grid-template-columns:1fr}
+  .consent{border-right:0;border-bottom:1px solid var(--rule)}
+  .cgrid{grid-template-columns:1fr}
+  .cgrid > div{border-left:0;border-top:1px solid var(--rule)}
+  .cgrid > div:first-child{border-top:0}
+}
+@media (max-width:520px){
+  .intro h1{font-size:22px}
+  .mhead,.consent,.refused{padding:16px}
+  .top small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="glyph"><i></i></span>Scope Health</div>
+  <small id="scan">Independent analysis of Composio's public catalogue</small>
+</div></header>
+
+<div class="intro">
+  <h1 id="headline">Some Composio tools ask for permissions their managed OAuth app never requests</h1>
+  <p id="lede">Pick a toolkit to see what a user approves when they connect through Composio's managed app, and which tools need a scope that list leaves out. The provider refuses those calls.</p>
+</div>
+
+<div class="ws">
+  <aside class="rail" aria-label="Toolkits">
+    <div class="rail-head"><b>Toolkits with gaps</b><span id="railcount"></span></div>
+    <input class="filter" id="filter" type="search" placeholder="Filter toolkits" aria-label="Filter toolkits">
+    <div class="list" id="list"></div>
+  </aside>
+  <main class="main" id="main">
+    <select class="pick" id="pick" aria-label="Choose a toolkit"></select>
+    <div id="view"></div>
+  </main>
+</div>
+
+<section class="checked" id="checked"></section>
+<footer id="foot"></footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "href") { if (/^https?:\/\//.test(v)) { el.href = v; el.target = "_blank"; el.rel = "noopener"; } }
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v);
+    }
+    for (const kid of kids.flat(3)) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    return el;
+  }
+  // App logos from Composio's public logo service.
+  const logo = (slug, alt) => h("img", { class: "logo", src: "https://logos.composio.dev/api/" + encodeURIComponent(slug), alt: alt, loading: "lazy", width: 20, height: 20 });
+  const fmt = (n) => Number(n).toLocaleString("en-US");
+  const plural = (n, w) => fmt(n) + " " + w + (n === 1 ? "" : "s");
+
+  Promise.all([fetch("./data.json").then((r) => r.json()), fetch("./inspector.json").then((r) => r.json())])
+    .then(([d, ins]) => start(d, ins))
+    .catch((e) => document.body.prepend(h("div", { class: "err" }, "Could not load the scan data (" + e.message + ").")));
+
+  function start(d, ins) {
+    const s = d.summary;
+    $("#headline").textContent = fmt(s.candidate_gaps) + " Composio tools ask for permissions their managed OAuth app never requests";
+    $("#scan").textContent = "Independent analysis of Composio's public catalogue, scanned " +
+      new Date(d.generated_at + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+    const items = ins.slice().sort((a, b) => b.gap_count - a.gap_count);
+    const max = Math.max(...items.map((x) => x.gap_count));
+    $("#railcount").textContent = items.length + " of " + s.toolkits_scanned;
+    const list = $("#list"), pick = $("#pick");
+    const buttons = new Map();
+    for (const t of items) {
+      const b = h("button", { class: "tk", type: "button", "aria-current": "false", onclick: () => select(t.slug, true) },
+        logo(t.slug, ""), h("span", { class: "nm" }, t.name), h("span", { class: "ct" }, t.gap_count),
+        h("span", { class: "bar" }, h("i", { style: "width:" + Math.max(3, (t.gap_count / max) * 100) + "%" })));
+      buttons.set(t.slug, b); list.append(b);
+      pick.append(h("option", { value: t.slug }, t.name + " (" + t.gap_count + ")"));
+    }
+    pick.addEventListener("change", () => select(pick.value, true));
+    $("#filter").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      for (const t of items) buttons.get(t.slug).hidden = q && !t.name.toLowerCase().includes(q) && !t.slug.includes(q);
+    });
+
+    function select(slug, push) {
+      const t = items.find((x) => x.slug === slug) || items[0];
+      buttons.forEach((b, k) => b.setAttribute("aria-current", String(k === t.slug)));
+      pick.value = t.slug;
+      $("#view").replaceChildren(render(t));
+      if (push) try { history.replaceState(null, "", "#" + t.slug); } catch (e) {}
+    }
+    const fromHash = location.hash.slice(1);
+    select(items.some((x) => x.slug === fromHash) ? fromHash : "outlook", false);
+
+    renderChecked(d);
+    const foot = $("#foot");
+    foot.append(h("p", {}, d.disclaimer));
+    foot.append(h("p", {}, "Sources: ", d.sources.map((x, i) => [i ? ", " : "", h("a", { href: x.url }, x.label)])));
+  }
+
+  function render(t) {
+    // Group refused tools by the fix scope that would unblock them (fix order = most tools first).
+    // A tool's `missing` list is alternatives; a ReadWrite scope also covers its Read twin.
+    const covers = (fix, alts) => alts.includes(fix) || alts.includes(fix.replace(/ReadWrite/, "Read"));
+    const fixes = t.fixes.map((f) => f.scope);
+    const groups = new Map();
+    for (const g of t.gaps) {
+      const alts = g.missing.flatMap((m) => m.split("|").map((x) => x.trim())).filter(Boolean);
+      const fix = fixes.find((f) => covers(f, alts));
+      const key = fix ? "fix:" + fix : "alt:" + alts.join(" or ");
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(g);
+    }
+    const ordered = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+    const missingSet = new Set(ordered.filter(([k]) => k.startsWith("fix:")).slice(0, 3).map(([k]) => k.slice(4)));
+
+    const shown = t.granted.slice(0, 7);
+    const basisNote = t.basis === "managed_available"
+      ? "Scopes Composio publishes for this managed app."
+      : "This managed app's scope list is not published, so the toolkit's default auth config scopes are used.";
+
+    const consent = h("div", { class: "consent" },
+      h("div", { class: "sheet", role: "img", "aria-label": "Consent screen for the managed " + t.name + " app" },
+        h("div", { class: "sheet-top" },
+          h("div", { class: "pair" }, logo("composio", "Composio"), h("span", { class: "link" }), logo(t.slug, t.name)),
+          h("div", { class: "who" }, "Composio wants to access your " + t.name + " account"),
+          h("p", {}, "This app will be able to:")),
+        h("ul", { class: "grants" },
+          shown.map((sc) => h("li", { class: "ok" }, h("span", {}, sc))),
+          t.granted.length > shown.length ? h("li", { class: "more" }, "and " + (t.granted.length - shown.length) + " more") : null,
+          t.granted.length === 0 ? h("li", { class: "more" }, "No scopes listed") : null,
+          [...missingSet].map((sc) => h("li", { class: "no" }, h("span", { class: "id" }, sc), h("span", { class: "tag" }, "not asked for")))),
+        h("div", { class: "sheet-foot" }, h("span", { class: "fake-btn" }, "Cancel"), h("span", { class: "fake-btn go" }, "Allow"))),
+      h("p", { class: "caption" }, basisNote + " Drawn as a consent screen for illustration; the real screen is the provider's."));
+
+    const refused = h("div", { class: "refused" },
+      h("h3", {}, plural(t.gap_count, "tool") + " will be refused"),
+      h("p", { class: "lead" }, "The provider answers these with 403 Forbidden. Grouped by the one scope that would fix them, biggest fix first."),
+      ordered.map(([key, tools], i) => {
+        const isFix = key.startsWith("fix:"), scope = key.slice(4);
+        const grp = h("div", { class: "grp", "data-open": i === 0 ? "true" : "false" });
+        const head = h("button", { class: "grp-h", type: "button", "aria-expanded": i === 0 ? "true" : "false", onclick: () => {
+          const open = grp.dataset.open !== "true"; grp.dataset.open = String(open); head.setAttribute("aria-expanded", String(open)); } },
+          h("span", { class: "sc" }, h("span", { class: "chev" }, "›"), isFix ? "Add " : "Needs ", h("span", { class: "pill" }, scope.replace(/ or /g, " or "))),
+          h("span", { class: "n" }, tools.length, h("span", {}, tools.length === 1 ? " tool" : " tools")));
+        grp.append(head, h("ul", {}, tools.map((g) => h("li", { title: g.tool }, g.name))));
+        return grp;
+      }),
+      h("div", { class: "evid" },
+        h("p", {}, t.status === "confirmed"
+          ? "Confirmed: a sampled tool from this toolkit was checked against the provider's API documentation and the gap held. "
+          : "Candidate: no tool from this toolkit was in the hand-checked sample. ",
+          h("a", { href: t.doc }, "Provider documentation"), t.toolkit_url ? [", ", h("a", { href: t.toolkit_url }, "Composio toolkit page")] : null),
+        t.note ? h("p", {}, t.note) : null));
+
+    return h("div", {},
+      h("div", { class: "mhead" },
+        h("div", { class: "ttl" }, logo(t.slug, ""), h("div", {}, h("h2", {}, t.name),
+          h("p", { class: "sum" }, h("b", {}, plural(t.gap_count, "tool")), " of " + fmt(t.tools_total) + " need a scope the managed app does not request"))),
+        h("span", { class: "state " + t.status }, t.status === "confirmed" ? "Confirmed against provider docs" : "Candidate, not yet hand-checked")),
+      h("div", { class: "split" }, consent, refused));
+  }
+
+  function renderChecked(d) {
+    const v = d.validation, s = d.summary, total = v.confirmed + v.false_positive + v.inconclusive;
+    const seg = (n, c) => h("i", { style: "width:" + (n / total) * 100 + "%;background:" + c });
+    $("#checked").append(
+      h("h2", {}, "How sure is this"),
+      h("p", {}, "The scan compares two lists Composio publishes: the scopes each tool declares it needs, and the scopes each managed app can request. It never connected an account or ran a tool."),
+      h("div", { class: "cgrid" },
+        h("div", {}, h("h3", {}, "Hand check of " + v.sample_size + " random rows"),
+          h("div", { class: "tally", role: "img", "aria-label": v.confirmed + " confirmed, " + v.false_positive + " false positive, " + v.inconclusive + " inconclusive" },
+            seg(v.confirmed, "var(--grant)"), seg(v.false_positive, "var(--rule-2)"), seg(v.inconclusive, "#f1d29a")),
+          h("p", {}, v.confirmed + " confirmed, " + v.false_positive + " false positives, " + v.inconclusive + " inconclusive. That is " +
+            Math.round(s.precision * 100) + "% of the rows that could be decided. Fixing the rules behind the false positives raises it to 86%, but that figure is optimistic because the same rows taught the fixes.")),
+        h("div", {}, h("h3", {}, "How the check works"), h("ol", {}, d.method.slice(0, 5).map((m) => h("li", {}, m)))),
+        h("div", {}, h("h3", {}, "What it cannot tell you"), h("ul", {}, d.limits.slice(0, 4).map((m) => h("li", {}, m))))));
+  }
+})();
+</script>
+</body>
+</html>
