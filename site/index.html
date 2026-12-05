@@ -316,7 +316,7 @@ footer a{color:var(--ink-2)}
       t.live ? h("div", { class: "liverun", role: "note" },
         h("b", {}, "Ran live on " + t.live.date + " through Composio's managed " + t.name + " connection"),
         h("p", {}, t.live.failed.name + " (" + t.live.failed.tool + ") returned ", h("span", { class: "code" }, String(t.live.failed.status) + " Unauthorized"),
-          " from " + t.live.provider + (t.live.said ? ": “" + t.live.said + "”" : "") + ". " + t.live.control.name + " on the same connection returned " + t.live.control.status + ", so the account and token work; only the " + t.live.missing + " permission is missing."),
+          " from " + t.live.provider + (t.live.said ? ": “" + t.live.said + "”" : "") + ". " + t.live.control.name + " on the same connection returned " + t.live.control.status + ", " + t.live.conclusion),
         t.live.extra ? h("p", {}, t.live.extra) : null,
         h("p", { class: "meta" }, t.live.failed.url + (t.live.failed.request_id ? " · request id " + t.live.failed.request_id : "") + " · Composio log " + t.live.log_id)) : null,
       h("div", { class: "split" }, consent, refused));

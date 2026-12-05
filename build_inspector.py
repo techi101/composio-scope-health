@@ -17,7 +17,7 @@ LIVE = {
         "control": {"tool": "OUTLOOK_LIST_MESSAGES", "name": "List messages", "status": 200},
         "log_id": "log_HCDeCqOTKLZU",
         "provider": "Microsoft Graph", "said": "",
-        "missing": "Tasks",
+        "conclusion": "so the account and token work. Graph's 401 body (UnknownError, empty message) does not name a scope, so this is consistent with the missing Tasks scope rather than proof of it; the Zoom run below names its missing scope explicitly. Tested on a personal Microsoft account.",
     },
     "zoom": {
         "date": "5 Dec 2026",
@@ -27,8 +27,8 @@ LIVE = {
         "log_id": "log_x3m1ER3QVuCs",
         "provider": "Zoom",
         "said": "Invalid access token, does not contain scopes:[whiteboard:write:whiteboard,whiteboard:write:whiteboard:admin]",
-        "missing": "whiteboard",
-        "extra": "Add whiteboard collaborator also fails for the predicted scope (whiteboard:write:collaborator), but Composio reports it as successful: true with Zoom's error in the body, so an agent believes the collaborator was added.",
+        "conclusion": "so the account and token work; Zoom names the missing whiteboard scope itself, which is the scope this scan flagged.",
+        "extra": "Add whiteboard collaborator also fails on a missing scope (Zoom's message lists whiteboard:write:collaborator:admin; the scan flagged whiteboard:write:collaborator or its :admin variant), but Composio reports it as successful: true with Zoom's error in the body, so an agent believes the collaborator was added.",
     },
 }
 out = []
