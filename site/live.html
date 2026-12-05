@@ -58,6 +58,7 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--ink-3);font
   .io > div + div{border-left:0;border-top:1px solid var(--rule)}
   .why{grid-template-columns:minmax(0,1fr)}
   .call-h .n{display:none}
+  .top small{display:none}
   h1{font-size:22px}
 }
 </style>
@@ -65,47 +66,49 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--ink-3);font
 <body>
 <header class="top"><div class="top-in">
   <div class="brand"><span class="glyph"><i></i></span>Live Findings</div>
-  <small>Run 5 Dec 2026 through Composio Connect, my own test accounts</small>
+  <small>Live calls 5 Dec 2026 through Composio Connect, my own test accounts</small>
 </div></header>
 
 <main>
   <h1>Composio reports some provider refusals as successful: true</h1>
-  <p class="lede">Seen in March (<a href="https://github.com/ComposioHQ/composio/issues/2863">issue #2863</a>, a Zoom refusal inside <code>"successful": true</code>) and again on 5 Dec in my own run below. If repairs and dashboards trigger on errors, these never raise one, and the agent tells its user the action worked.</p>
+  <p class="lede">Reported in March (<a href="https://github.com/ComposioHQ/composio/issues/2863">issue #2863</a>: a proxied Zoom DELETE refused for a missing scope came back <code>"successful": true</code>; Composio's reply fixed the scope, not the flag) and seen again on 5 Dec in my own run below. If repairs and dashboards trigger on errors, these never raise one, and an agent that trusts the flag can tell its user the action worked.</p>
 
   <article class="call">
     <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>Add Whiteboard Collaborator returns successful: true when Zoom refused it</h2><span class="n">1</span></div>
     <div class="io">
       <div><h3>Sent</h3><pre>ZOOM_ADD_WHITEBOARD_COLLABORATOR
 { "whiteboard_id": "testboard000",
-  "collaborators": [{ "email": "lint-test@example.com",
-                      "role": "editor" }] }</pre>
+  "collaborators": [{
+    "email": "lint-test@example.com",
+    "role": "editor" }] }</pre>
         <p class="ctl"><code>testboard000</code> is a placeholder ID; Zoom refused on the missing scope, not on the board.</p></div>
       <div><h3>Composio returned</h3><span class="st warn">successful: true</span>
         <p class="said">data: { "code": 104, "collaborators": null,
 "message": "Invalid access token, does not contain scopes:[whiteboard:write:collaborator:admin]" }</p></div>
     </div>
     <div class="why">
-      <b>Why it matters</b><span>Zoom puts some errors in a normal response body with a <code>code</code>. Composio passes that through as success, so neither the agent nor any error-triggered repair sees a failure.</span>
-      <b>Fix</b><span>A per-provider rule: a Zoom body with an error <code>code</code> becomes <code>successful: false</code> with the provider's message (Slack <code>ok: false</code> and GraphQL <code>errors[]</code> work the same way). Keep this call as a regression test.</span>
-      <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">raw response</a> (result index 1) · Composio log log_AffNCMqBQOmH · 5 Dec 2026</span>
+      <b>Why it matters</b><span>Zoom refused with code 104, yet this tool returned <code>successful: true</code>. The same refusal on Create Whiteboard (card 3) came back <code>successful: false</code>, so the problem is in this tool's handling, not in Zoom.</span>
+      <b>Fix</b><span>Mark a call failed when the provider returns a non-2xx status or an error <code>code</code> in the body. Add this call as a regression test.</span>
+      <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">raw response</a> (result index 1; the top-level false comes from result 0, card 4. Result 1 is successful: true and counted in success_count: 1) · log ID from my account: log_AffNCMqBQOmH (Composio can look it up) · 5 Dec 2026</span>
     </div>
   </article>
 
   <article class="call">
-    <div class="call-h"><img src="https://logos.composio.dev/api/hubspot" alt=""><h2>My scan flagged HubSpot sequence tools the day before a customer reported them</h2><span class="n">2</span></div>
+    <div class="call-h"><img src="https://logos.composio.dev/api/hubspot" alt=""><h2>My scan flags the same HubSpot sequence tools a customer reported in #5616</h2><span class="n">2</span></div>
     <div class="io">
-      <div><h3>My scan, 29 Nov 2026</h3><pre>HUBSPOT_LIST_SEQUENCES
+      <div><h3>My scan (run 29 Nov; repo published 3 Dec)</h3><pre>HUBSPOT_LIST_SEQUENCES
 HUBSPOT_GET_SEQUENCE
 HUBSPOT_GET_CONTACT_SEQUENCE_ENROLLMENT
 HUBSPOT_ENROLL_CONTACT_IN_SEQUENCE
-need automation.sequences.read,
+need automation.sequences.read
+(enroll also needs .enrollments.write),
 which the managed app does not request</pre></div>
-      <div><h3>Customer report, 30 Nov 2026 (#5616)</h3><span class="st bad">403 on every call</span>
+      <div><h3>Customer report, 30 Nov 2026 (#5616)</h3><span class="st bad">403 (reported on 2 of these tools)</span>
         <p class="said">"This app hasn't been granted all required scopes to make this call." requiredGranularScopes: ["automation.sequences.read"]</p>
-        <p class="ctl">Composio's reply: the scope is not approved for the managed app yet; partnerships is working on it, with no ETA.</p></div>
+        <p class="ctl">Composio's reply (4 Dec, issue closed): the scope isn't approved for the managed app yet, so use your own OAuth app; partnerships is working on more scopes, with no ETA.</p></div>
     </div>
     <div class="why">
-      <b>Why it matters</b><span>The same check flags 1,439 candidate tools across managed apps (about 71% confirmed in a hand-checked sample), so gaps like this can be found before customers hit them.</span>
+      <b>Why it matters</b><span>The same check flags 1,439 candidate tools across managed apps (25 of 35 decidable rows confirmed against provider docs in a 36-row random sample), so gaps like this can be found before customers hit them.</span>
       <b>Fix</b><span>Scopes need the provider's approval, so request them through the provider's review, and until then hide those tools on managed auth or return "this tool needs your own OAuth app" instead of a raw 403.</span>
       <b>Evidence</b><span class="ev"><a href="https://github.com/ComposioHQ/composio/issues/5616">issue #5616</a> · <a href="index.html#hubspot">HubSpot in Scope Health</a></span>
     </div>
@@ -121,21 +124,21 @@ which the managed app does not request</pre></div>
         <p class="said">"Invalid access token, does not contain scopes:[whiteboard:write:whiteboard,whiteboard:write:whiteboard:admin]"</p></div>
     </div>
     <div class="why">
-      <b>Why it matters</b><span>The managed Zoom app publishes 26 scopes and none are whiteboard scopes, so whiteboard tools fail for everyone on managed auth. My scan had flagged this scope.</span>
+      <b>Why it matters</b><span>The managed Zoom app lists 26 scopes, none for whiteboards (checked 29 Nov and 5 Dec), so all 20 Zoom whiteboard tools lack a scope on managed auth. I ran two. My 29 Nov scan flagged ZOOM_CREATE_WHITEBOARD for whiteboard:write:whiteboard.</span>
       <b>Fix</b><span>Request the whiteboard scopes in the managed Zoom app's next Marketplace review; until approved, hide whiteboard tools on managed auth or point users to their own OAuth app.</span>
       <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_create_5dec.json">raw response</a> · <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_control_5dec.json">control</a> · 5 Dec 2026</span>
     </div>
   </article>
 
   <article class="call">
-    <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>Composio rejects the example in Zoom's own schema</h2><span class="n">4</span></div>
+    <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>Composio's Zoom tool rejects the example in its own schema</h2><span class="n">4</span></div>
     <div class="io">
       <div><h3>Sent (the tool's own example)</h3><pre>collaborators[0].role = 2</pre></div>
       <div><h3>Composio returned</h3><span class="st bad">validation error</span>
         <p class="said">"Input should be 'owner', 'co_owner', 'editor', 'commenter' or 'viewer' on parameter `collaborators.0.role`"</p></div>
     </div>
     <div class="why">
-      <b>Fix</b><span>Change the example to <code>"editor"</code>. A schema self-check across all 120,659 tools finds 40 like this (<a href="https://composio-tool-lint.cf-hub.workers.dev/#zoom">Tool Lint</a>). Evidence: <a href="https://github.com/techi101/composio-tool-lint/blob/main/live/zoom_role_runs.json">raw response</a>, log log_AffNCMqBQOmH.</span>
+      <b>Fix</b><span>Change the example to <code>"editor"</code>, and the description's "0=Owner, 1=Co-owner, 2=Editor" to the enum words. A schema self-check across all 120,659 tools finds 40 like this (<a href="https://composio-tool-lint.cf-hub.workers.dev/#zoom">Tool Lint</a>). Evidence: <a href="https://github.com/techi101/composio-tool-lint/blob/main/live/zoom_role_runs.json">raw response</a> (same call as card 1, result index 0), log ID from my account: log_AffNCMqBQOmH.</span>
     </div>
   </article>
 
