@@ -3,329 +3,406 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silent Success Readout</title>
-<meta name="description" content="Live calls through Composio managed auth on 5 Dec 2026: a Zoom refusal reported as successful: true, a scope gap a customer already hit (#5616), and four fixes ranked by impact and effort.">
+<title>Zoom Said No</title>
+<meta name="description" content="I connected my own Zoom through Composio. Zoom refused a whiteboard call for a missing permission, and Composio reported it as successful. What happens, why, and four fixes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fff; --panel:#fafafa; --ink:#000; --ink-2:#4b4b53; --ink-3:#7c7c86;
-  --rule:#e8e8ec; --rule-2:#d6d6dc; --blue:#0007cd; --blue-soft:#f0f1ff;
-  --red:#c4261d; --red-soft:#fff3f2; --green:#0a7a4f; --green-soft:#effaf5; --amber:#8a5a00;
-  --sans:Geist,ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  --bg:#fff; --soft:#f7f7f8; --ink:#000; --ink-2:#45454d; --ink-3:#76767f;
+  --rule:#e6e6ea; --rule-2:#d4d4da;
+  --blue:#0007cd; --blue-soft:#eef0ff;
+  --red:#c4261d; --red-soft:#fff1f0;
+  --green:#0a7a4f; --green-soft:#ebf8f2;
+  --sans:Geist,ui-sans-serif,system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Consolas,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:var(--blue);text-decoration:underline;text-decoration-color:#0007cd55;text-underline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:underline;text-decoration-color:#0007cd4d;text-underline-offset:3px}
 a:hover{text-decoration-color:var(--blue)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
-code,.m{font-family:var(--mono);font-size:.86em;letter-spacing:-.01em}
-code{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:0 4px;white-space:nowrap}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+code{font-family:var(--mono);font-size:.88em;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
 /* top bar */
-.bar{border-bottom:1px solid var(--rule);position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(6px);z-index:5}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:48px;gap:16px}
-.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-3);min-width:0}
-.crumb a{color:var(--ink-3);text-decoration:none}
-.crumb a:hover{color:var(--ink)}
-.crumb b{color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mark{width:18px;height:18px;border-radius:4px;background:var(--blue);display:grid;place-items:center;flex:none}
-.mark i{width:7px;height:7px;background:#fff;border-radius:1px}
-.bar nav{display:flex;gap:20px;font-size:14px}
+.bar{position:sticky;top:0;z-index:10;background:#fffffff0;backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.who{font-size:14px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who b{color:var(--ink);font-weight:600}
+.bar nav{display:flex;gap:22px;font-size:14px}
 .bar nav a{color:var(--ink-2);text-decoration:none}
 .bar nav a:hover{color:var(--ink)}
 
-/* head */
-.head{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:48px;padding:24px 0 14px;align-items:start}
-h1{font-size:32px;line-height:1.18;font-weight:600;letter-spacing:-.025em;margin:0 0 12px;max-width:22ch}
-h1 code{font-size:.84em;font-weight:500;border:1px solid var(--rule-2);background:var(--panel);color:var(--ink);padding:0 6px;border-radius:6px;white-space:nowrap}
-.bluf{font-size:16px;line-height:1.55;color:var(--ink-2);margin:0;max-width:62ch}
-.bluf strong{color:var(--ink);font-weight:500}
-.props{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
-.props li{font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 10px 2px 8px;display:flex;align-items:center;gap:6px}
-.props li span{color:var(--ink-3)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:56px;align-items:center;padding:56px 0 40px}
+h1{font-size:52px;line-height:1.06;font-weight:600;letter-spacing:-.038em;margin:0 0 20px;max-width:13ch;text-wrap:balance}
+.lede{font-size:18px;line-height:1.6;color:var(--ink-2);margin:0;max-width:50ch}
+.lede q{color:var(--ink);quotes:"\201C" "\201D"}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:8px;font:500 15px var(--sans);text-decoration:none;border:1px solid var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:#26262b}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--rule-2)}
+.btn.sec:hover{border-color:var(--ink)}
+.video{margin:0}
+.video video{display:block;width:100%;aspect-ratio:16/9;background:#101012;border-radius:10px;border:1px solid var(--rule)}
+.video figcaption{font-size:13.5px;color:var(--ink-3);margin-top:10px;line-height:1.5}
+.video figcaption b{color:var(--ink);font-weight:500}
 
-.impact{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
-.impact li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.impact img{width:22px;height:22px;margin-top:1px;border-radius:5px}
-.impact b{font-weight:600;display:block;font-size:15px;line-height:1.4}
-.impact p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
+/* the flow */
+.flow{border:1px solid var(--rule-2);border-radius:14px;overflow:hidden;margin:8px 0 0}
+.flow-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--rule)}
+.flow-h h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0}
+.replay{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--rule-2);background:#fff;font:500 14px var(--sans);color:var(--ink);cursor:pointer}
+.replay:hover{border-color:var(--ink)}
+.replay svg{width:14px;height:14px}
+.flow-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.stage{padding:34px 28px 30px;background:var(--soft);border-right:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}
+.track{position:relative;height:118px}
+.line{position:absolute;left:12.5%;right:12.5%;top:28px;height:2px;background:var(--rule-2)}
+.lit{position:absolute;top:28px;height:2px;background:var(--blue);transition:left .9s cubic-bezier(.5,0,.2,1),width .9s cubic-bezier(.5,0,.2,1);opacity:0}
+.lit.red{background:var(--red)}
+.node{position:absolute;top:0;width:25%;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.node:nth-child(3){left:0}.node:nth-child(4){left:25%}.node:nth-child(5){left:50%}.node:nth-child(6){left:75%}
+.ic{width:58px;height:58px;border-radius:14px;background:#fff;border:1px solid var(--rule-2);display:grid;place-items:center;transition:border-color .3s,box-shadow .3s;position:relative;z-index:1}
+.ic img{width:30px;height:30px}
+.ic svg{width:26px;height:26px;color:var(--ink)}
+.node > span{font-size:14px;font-weight:500;line-height:1.25}
+.flag{position:absolute;top:-10px;right:-14px;font:500 11.5px/1 var(--mono);padding:4px 6px;border-radius:6px;color:#fff;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s;white-space:nowrap}
+.flag.show{opacity:1;transform:none}
+.flag.r{background:var(--red)}.flag.g{background:var(--green)}
+.node.on .ic{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.node.no .ic{border-color:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.packet{position:absolute;top:22px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--soft);z-index:0;opacity:0;transition:left .9s cubic-bezier(.5,0,.2,1),background .2s,opacity .2s}
+.packet.red{background:var(--red)}
+.packet.green{background:var(--green)}
+.now{margin-top:26px;min-height:104px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.now small{display:block;font-size:13px;color:var(--ink-3);margin-bottom:4px}
+.now p{margin:0;font-size:20px;line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.now p.bad{color:var(--red)}
 
-/* the exhibit */
-.exhibit{border:1px solid var(--rule-2);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 #0000000a}
-.ex-h{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--rule);font-size:13.5px}
-.ex-h img{width:18px;height:18px;border-radius:4px}
-.ex-h .m{font-size:12.5px;color:var(--ink)}
-.ex-h .run{margin-left:auto;color:var(--ink-3);font-size:12.5px;white-space:nowrap}
-.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pane{padding:14px 14px 16px;min-width:0}
-.pane + .pane{border-left:1px solid var(--rule)}
-.pane h2{font-size:13px;font-weight:500;color:var(--ink-2);margin:0 0 10px}
+.steps{list-style:none;margin:0;padding:12px 22px 14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);counter-increment:s;transition:opacity .4s,transform .4s}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;border:1px solid var(--rule-2);display:grid;place-items:center;font-size:12.5px;font-weight:500;color:var(--ink-2);margin-top:1px}
+.steps .dir{display:block;font-size:13px;color:var(--ink-3);line-height:1.4}
+.steps .msg{display:block;font-size:15px;line-height:1.45;margin-top:1px}
+.steps .tag{display:inline-block;font:500 13px/1.5 var(--mono);padding:0 6px;border-radius:5px;margin-right:4px}
+.tag.no{color:var(--red);background:var(--red-soft)}
+.tag.yes{color:var(--green);background:var(--green-soft)}
+.steps .note{display:block;font-size:13.5px;color:var(--red);font-weight:500;margin-top:2px}
+.steps li.zoom::before{border-color:var(--red);color:var(--red)}
+.steps li.bug::before{background:var(--red);border-color:var(--red);color:#fff}
+.js .steps li.wait{opacity:.28;transform:translateX(4px)}
+.js .steps li.cur{background:linear-gradient(var(--blue-soft),var(--blue-soft)) no-repeat -22px 0/calc(100% + 44px) 100%}
+.flow-f{border-top:1px solid var(--rule);padding:12px 22px;font-size:13.5px;color:var(--ink-3);line-height:1.5}
+.flow-f code{color:var(--ink-2)}
+
+/* sections */
+section.s{padding:64px 0 0}
+h2.t{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.025em;margin:0 0 8px}
+.sub{font-size:16px;color:var(--ink-2);margin:0 0 24px;max-width:60ch}
+
+.finds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+.finds li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding:20px 0;border-top:1px solid var(--rule)}
+.finds img{width:28px;height:28px;margin-top:2px}
+.finds h3{font-size:17px;line-height:1.35;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+.finds p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.55}
+
+.fixes{width:100%;border-collapse:collapse}
+.fixes th{text-align:left;font-size:13.5px;font-weight:500;color:var(--ink-3);padding:0 16px 10px 0;border-bottom:1px solid var(--rule-2)}
+.fixes td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.fixes td.n{width:36px;font-weight:600;color:var(--blue)}
+.fixes td b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.fixes td span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:2px}
+.fixes td.e{width:220px;font-size:15px;white-space:nowrap}
+.fixes td span.size{display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-size:15px}
+.size i{display:inline-flex;gap:3px}
+.size i s{width:6px;height:12px;border-radius:1.5px;background:var(--rule-2)}
+.size i s.on{background:var(--ink)}
+.fine{font-size:13.5px;color:var(--ink-3);margin:12px 0 0}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.checks{margin:0;padding:0;list-style:none}
+.checks li{padding:14px 0;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-2)}
+.checks b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+
+/* evidence */
+.ev{width:100%;border-collapse:collapse;font-size:14.5px}
+.ev th{text-align:left;font-size:13.5px;font-weight:500;color:var(--ink-3);padding:0 16px 10px 0;border-bottom:1px solid var(--rule-2)}
+.ev td{padding:11px 16px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ev td.l{font-family:var(--mono);font-size:13px;color:var(--ink-2);white-space:nowrap}
+details{border:1px solid var(--rule);border-radius:10px;margin-top:14px}
+summary{cursor:pointer;padding:13px 16px;font-weight:500;font-size:15px;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:rotate(-45deg);transition:transform .2s;flex:none}
+details[open] summary::before{transform:rotate(45deg)}
+.dbody{padding:0 16px 16px}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pane{border-radius:8px;padding:12px 14px;min-width:0}
 .pane.told{background:var(--green-soft)}
 .pane.said{background:var(--red-soft)}
-.big{font:600 19px/1.25 var(--mono);letter-spacing:-.02em;margin:0 0 10px;overflow-wrap:anywhere}
-.told .big{color:var(--green)}
-.said .big{color:var(--red)}
-.pane pre{margin:0;font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
-.pane pre em{font-style:normal;color:var(--ink)}
-.ex-f{padding:11px 14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2);line-height:1.5}
-.ex-f .m{color:var(--ink)}
+.pane h4{margin:0 0 6px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.pane pre{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.dbody p{font-size:14.5px;color:var(--ink-2);margin:12px 0 0;max-width:72ch}
 
-/* fixes */
-.sec{padding:4px 0 8px}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 10px}
-h2.t{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:0}
-.sec-h p{margin:0;font-size:13.5px;color:var(--ink-3)}
-table.fix{width:100%;border-collapse:collapse;font-size:14px}
-.fix th{font-weight:500;color:var(--ink-3);font-size:13px;text-align:left;padding:6px 12px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
-.fix td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
-.fix td.r{font:600 14px var(--mono);color:var(--blue);width:36px}
-.fix td.what{width:45%}
-.fix td.ref{width:96px}
-.fix td.what b{font-weight:600;display:block}
-.fix td.what span{color:var(--ink-2);font-size:13.5px}
-.fix td.who{color:var(--ink-2)}
-.lvl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
-.lvl i{display:inline-flex;gap:2px}
-.lvl i s{width:5px;height:11px;border-radius:1px;background:var(--rule-2)}
-.lvl i s.on{background:var(--ink)}
-.fix .sub{display:block;color:var(--ink-3);font-size:12.5px;font-weight:400;margin-top:2px;white-space:normal}
-.fix .ref{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+footer{margin-top:72px;border-top:1px solid var(--rule)}
+footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--ink-3)}
 
-/* below the fold */
-.below{border-top:1px solid var(--rule);margin-top:28px;padding-top:28px}
-.ev{border:1px solid var(--rule);border-radius:10px;margin:0 0 14px;overflow:hidden}
-.ev-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule)}
-.ev-h img{width:20px;height:20px;border-radius:4px;flex:none}
-.ev-h h3{font-size:15.5px;font-weight:600;margin:0;line-height:1.35}
-.ev-h .ref{margin-left:auto;font:12.5px var(--mono);color:var(--ink-3);white-space:nowrap}
-.io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.io > div{padding:12px 16px;min-width:0}
-.io > div + div{border-left:1px solid var(--rule)}
-.io h4{font-size:13px;font-weight:500;color:var(--ink-3);margin:0 0 6px}
-.io pre{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.st{display:inline-block;font:500 12.5px var(--mono);padding:1px 7px;border-radius:4px;margin-bottom:6px}
-.st.bad{color:var(--red);background:var(--red-soft)}
-.st.ok{color:var(--green);background:var(--green-soft)}
-.said-t{font:12.5px/1.6 var(--mono);color:var(--red);overflow-wrap:anywhere;margin:0}
-.ctl{font-size:13.5px;color:var(--ink-2);margin:8px 0 0}
-.ev-f{border-top:1px solid var(--rule);padding:10px 16px;font-size:13.5px;color:var(--ink-2);background:var(--panel)}
-.ev-f b{color:var(--ink);font-weight:600}
-
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:36px}
-.metrics{margin:0;padding:0;list-style:none;counter-reset:m}
-.metrics li{padding:12px 0;border-top:1px solid var(--rule)}
-.metrics b{display:block;font-weight:600}
-.metrics p{margin:3px 0 0;font-size:14px;color:var(--ink-2)}
-.lead{font-size:14.5px;color:var(--ink-2);margin:0 0 12px;max-width:60ch}
-.faq{margin:0}
-.faq dt{font-weight:600;padding-top:12px;border-top:1px solid var(--rule)}
-.faq dd{margin:3px 0 12px;font-size:14px;color:var(--ink-2)}
-
-footer{border-top:1px solid var(--rule);margin-top:40px}
-footer .wrap{padding-top:18px;padding-bottom:36px;font-size:13px;color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-@media (max-width:1100px){
-  .head{grid-template-columns:minmax(0,1fr);gap:28px}
-  .exhibit{max-width:640px}
+@media (max-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:40px}
+  .video{max-width:620px}
+  .flow-b{grid-template-columns:minmax(0,1fr)}
+  .stage{border-right:0;border-bottom:1px solid var(--rule)}
+  .finds,.two{grid-template-columns:minmax(0,1fr);gap:0}
+  .two > section + section{margin-top:56px}
 }
-@media (max-width:760px){
+@media (max-width:640px){
   .wrap{padding:0 16px}
-  .bar nav{display:none}
-  .head{padding:22px 0 20px}
-  h1{font-size:25px}
-  .bluf{font-size:15px}
-  .panes,.io{grid-template-columns:minmax(0,1fr)}
-  .pane + .pane,.io > div + div{border-left:0;border-top:1px solid var(--rule)}
-  .ex-h .run{display:none}
-  .sec-h{display:block}
-  .sec-h p{margin-top:4px}
-  table.fix,.fix tbody,.fix tr,.fix td{display:block;width:auto}
-  .fix thead{display:none}
-  .fix tr{border-bottom:1px solid var(--rule);padding:12px 0 12px 34px;position:relative}
-  .fix td{border:0;padding:2px 0}
-  .fix td.r{position:absolute;left:0;top:12px}
-  .fix td.what{width:auto;margin-bottom:4px}
-  .fix td[data-l]::before{content:attr(data-l) " ";color:var(--ink-3);font:13px var(--sans)}
-  .fix td.who{font-size:13.5px}
-  .ev-h .ref{display:none}
-  .two{grid-template-columns:minmax(0,1fr);gap:28px}
-}
-@media (prefers-reduced-motion:no-preference){
-  .exhibit{animation:rise .5s cubic-bezier(.2,.7,.2,1) both .1s}
-  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .bar nav{gap:16px}
+  .bar nav a.opt{display:none}
+  .hero{padding:32px 0 28px}
+  h1{font-size:36px;letter-spacing:-.032em}
+  .lede{font-size:16.5px}
+  .flow-h{padding:14px 16px}
+  .stage{padding:26px 10px 20px}
+  .ic{width:48px;height:48px;border-radius:12px}
+  .ic img{width:26px;height:26px}
+  .line,.lit{top:23px}.packet{top:17px}
+  .node > span{font-size:13px}
+  .who span{display:none}
+  .flow-h h2{font-size:16px}
+  .flag{right:-12px;font-size:10.5px}
+  .track{height:100px}
+  .now{margin:16px 6px 0}
+  .now p{font-size:16px}
+  .steps{padding:8px 16px 10px}
+  .js .steps li.cur{background-position:-16px 0;background-size:calc(100% + 32px) 100%}
+  .flow-f{padding:12px 16px}
+  section.s{padding-top:52px}
+  h2.t{font-size:24px}
+  .fixes thead{display:none}
+  .fixes,.fixes tbody,.fixes tr,.fixes td{display:block;width:auto}
+  .fixes tr{position:relative;padding:14px 0 14px 32px;border-bottom:1px solid var(--rule)}
+  .fixes td{border:0;padding:0}
+  .fixes td.n{position:absolute;left:0;top:14px}
+  .fixes td.e{width:auto;margin-top:8px;font-size:14.5px}
+  .ev thead{display:none}
+  .ev,.ev tbody,.ev tr,.ev td{display:block;width:auto}
+  .ev tr{padding:12px 0;border-bottom:1px solid var(--rule)}
+  .ev td{border:0;padding:1px 0}
+  .ev td.l{white-space:normal}
+  .panes{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <div class="crumb"><span class="mark" aria-hidden="true"><i></i></span><a href="index.html">Scope Health</a><span aria-hidden="true">/</span><b>Live readout, 5 Dec 2026</b></div>
-  <nav aria-label="Related"><a href="index.html">Scope Health</a><a href="https://composio-tool-lint.cf-hub.workers.dev">Tool Lint</a><a href="walkthrough/">Walkthrough video</a><a href="https://github.com/techi101/composio-scope-health/tree/main/validation">Raw responses</a></nav>
+  <div class="who"><b>Nitesh Kumar Yadav</b> <span>Composio Zoom check</span></div>
+  <nav aria-label="On this page"><a href="#video" class="opt">Video</a><a href="#fixes">Fixes</a><a href="#evidence">Evidence</a></nav>
 </div></header>
 
 <main class="wrap">
-  <section class="head">
+  <section class="hero">
     <div>
-      <h1>Composio reports some provider refusals as <code>successful: true</code></h1>
-      <p class="bluf">An agent that trusts the flag tells its user the action worked, and if alerts and repairs fire on errors, these calls never fire them. <strong>First reported on Zoom in March (<a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a>), reproduced on 5 Dec.</strong></p>
-      <ul class="impact" aria-label="Impact">
-        <li><img src="https://logos.composio.dev/api/zoom" alt="Zoom"><div><b>Agents are told a refused call worked</b><p>Add Whiteboard Collaborator came back <code>successful: true</code> over Zoom's code 104 refusal. <a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a> was closed on the scope, not the flag.</p></div></li>
-        <li><img src="https://logos.composio.dev/api/zoom" alt="Zoom"><div><b>All 20 Zoom whiteboard tools lack a scope on managed auth</b><p>The managed app lists 26 scopes, none for whiteboards. Create Whiteboard got a 401; List meetings worked on the same connection.</p></div></li>
-        <li><img src="https://logos.composio.dev/api/hubspot" alt="HubSpot"><div><b>A customer already hit this class of gap</b><p><a href="https://github.com/ComposioHQ/composio/issues/5616">#5616</a>, 30 Nov: "none of our connected users can list sequences". My scope scan flags these tools (four in all).</p></div></li>
-      </ul>
+      <h1>Zoom said no. Composio told the agent it worked.</h1>
+      <p class="lede">I connected my own Zoom through Composio, like a customer would, and asked it to add someone to a whiteboard. Zoom refused: a permission was missing. Composio reported success anyway, so an agent would tell its user <q>done</q> when nothing happened.</p>
+      <div class="cta"><a class="btn pri" href="#fixes">See the four fixes</a><a class="btn sec" href="#evidence">See the evidence</a></div>
     </div>
-
-    <div>
-    <figure class="exhibit" style="margin:0" aria-label="One tool result from log_AffNCMqBQOmH">
-      <div class="ex-h"><img src="https://logos.composio.dev/api/zoom" alt=""><span class="m">ZOOM_ADD_WHITEBOARD_COLLABORATOR</span><span class="run">result index 1</span></div>
-      <div class="panes">
-        <div class="pane told">
-          <h2>What the agent was told</h2>
-          <p class="big">"successful": true</p>
-<pre>response: {
-  <em>"successful": true</em>,
-  "data": { ... }
-}</pre>
-        </div>
-        <div class="pane said">
-          <h2>What Zoom actually said</h2>
-          <p class="big">"code": 104</p>
-<pre>"message": "<em>Invalid access token, does not contain scopes:<wbr>[whiteboard:<wbr>write:<wbr>collaborator:<wbr>admin]</em>",
-"collaborators": null</pre>
-        </div>
-      </div>
-      <figcaption class="ex-f">Both sides are the same tool result. Composio log <span class="m">log_AffNCMqBQOmH</span>, <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">raw response</a>. The same refusal on Create Whiteboard came back <code>successful: false</code>, so this is one tool's handling, not Zoom.</figcaption>
+    <figure class="video" id="video">
+      <video controls preload="metadata" poster="walkthrough/poster.jpg" playsinline>
+        <source src="walkthrough/walkthrough.mp4" type="video/mp4">
+        <a href="walkthrough/walkthrough.mp4">Download the walkthrough</a>
+      </video>
+      <figcaption><b>The same story in under 2 minutes.</b> Captions included. Narrated with an AI clone of my own voice.</figcaption>
     </figure>
-      <ul class="props" aria-label="Readout details">
-        <li><i class="dot" aria-hidden="true"></i>Reproduced live</li>
-        <li><span>Run</span>5 Dec 2026</li>
-        <li><span>Via</span>Composio Connect, my own test accounts</li>
-      </ul>
-    </div>
   </section>
 
-  <section class="sec" aria-labelledby="fixes">
-    <div class="sec-h"><h2 class="t" id="fixes">Fixes, ranked by impact for the effort</h2><p>Effort is my estimate from outside; your team knows the code.</p></div>
-    <table class="fix">
-      <thead><tr><th>#</th><th>Fix</th><th>Who it helps</th><th>Impact</th><th>Effort</th><th>Finding</th></tr></thead>
+  <figure class="flow" id="flow" style="margin-left:0;margin-right:0" aria-labelledby="flow-t">
+    <div class="flow-h"><h2 id="flow-t">What happens, step by step</h2>
+      <button class="replay" type="button" id="replay"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button></div>
+    <div class="flow-b">
+      <div class="stage" aria-hidden="true">
+        <div class="track">
+          <div class="line"></div>
+          <div class="lit" id="lit"></div>
+          <div class="node" data-n="0"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><span>You</span></div>
+          <div class="node" data-n="1"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V3.5M9 13h.01M15 13h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><em class="flag g" id="fl1">Done</em></div><span>AI agent</span></div>
+          <div class="node" data-n="2"><div class="ic"><img src="https://logos.composio.dev/api/composio" alt=""><em class="flag g" id="fl2">true</em></div><span>Composio</span></div>
+          <div class="node" data-n="3"><div class="ic"><img src="https://logos.composio.dev/api/zoom" alt=""><em class="flag r" id="fl3">No</em></div><span>Zoom</span></div>
+          <div class="packet" id="packet"></div>
+        </div>
+        <div class="now" id="now"><small>Press Replay to watch the call</small><p>Six steps, from your request to the agent's answer.</p></div>
+      </div>
+      <ol class="steps" id="steps">
+        <li data-f="0" data-t="1"><div><span class="dir">You ask the agent</span><span class="msg">Add my colleague to the Zoom whiteboard.</span></div></li>
+        <li data-f="1" data-t="2"><div><span class="dir">The agent calls Composio</span><span class="msg">Runs the tool Add Whiteboard Collaborator.</span></div></li>
+        <li data-f="2" data-t="3"><div><span class="dir">Composio calls Zoom</span><span class="msg">Using Composio's own Zoom app.</span></div></li>
+        <li data-f="3" data-t="2" class="zoom" data-c="red"><div><span class="dir">Zoom answers Composio</span><span class="msg"><span class="tag no">No</span>This app has no whiteboard permission.</span></div></li>
+        <li data-f="2" data-t="1" class="bug" data-c="green"><div><span class="dir">Composio answers the agent</span><span class="msg"><span class="tag yes">successful: true</span></span><span class="note">This is the bug. Zoom's refusal is inside the reply, marked as a success.</span></div></li>
+        <li data-f="1" data-t="0" data-c="green"><div><span class="dir">The agent answers you</span><span class="msg">Done, they've been added.</span><span class="note">Nothing was added.</span></div></li>
+      </ol>
+    </div>
+    <figcaption class="flow-f">Steps 3 to 5 are a real call I ran on 5 Dec 2026 (Composio log <code>log_AffNCMqBQOmH</code>, <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">raw response</a>). Steps 1, 2 and 6 show what an agent that trusts the reply would do.</figcaption>
+  </figure>
+
+  <section class="s" aria-labelledby="found">
+    <h2 class="t" id="found">What I found</h2>
+    <p class="sub">One bug in how a reply is read, and one missing permission behind it. Both show up beyond this single call.</p>
+    <ul class="finds">
+      <li><img src="https://logos.composio.dev/api/zoom" alt="Zoom"><div><h3>It's this tool, not Zoom</h3><p>Another Zoom call got the same refusal and was correctly reported as failed. Someone reported the same pattern publicly in March (<a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a>).</p></div></li>
+      <li><img src="https://logos.composio.dev/api/zoom" alt="Zoom"><div><h3>All 20 Zoom whiteboard tools are affected</h3><p>Composio's managed Zoom app asks Zoom for 26 permissions and none of them covers whiteboards. Listing meetings on the same connection worked.</p></div></li>
+      <li><img src="https://logos.composio.dev/api/hubspot" alt="HubSpot"><div><h3>A customer already hit the same kind of gap</h3><p>My permission check across every managed app flags the HubSpot tools a customer reported (<a href="https://github.com/ComposioHQ/composio/issues/5616">#5616</a>). Composio's reply: it needs HubSpot's approval, no ETA.</p></div></li>
+      <li><img src="https://logos.composio.dev/api/composio" alt="Composio"><div><h3>40 tools show agents an example they reject</h3><p>I checked the instructions that come with every tool. In 40, the tool's own example fails. Zoom's is one of them, confirmed live.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="s" id="fixes" aria-labelledby="fixes-t">
+    <h2 class="t" id="fixes-t">Four fixes, most useful first</h2>
+    <p class="sub">The first one is small and makes the rest visible.</p>
+    <table class="fixes">
+      <thead><tr><th></th><th>Fix</th><th>Size</th></tr></thead>
       <tbody>
-        <tr><td class="r">1</td>
-          <td class="what"><b>Mark a call failed when the provider body carries an error code</b><span>Non-2xx, or a provider error <code>code</code>, sets <code>successful: false</code>. F1 is the test.</span></td>
-          <td class="who" data-l="Who:">Every agent that trusts the flag; anything alerting on errors</td>
-          <td data-l="Impact:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>High</span></td>
-          <td data-l="Effort:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td>
-          <td class="ref" data-l="Finding:"><a href="#f1">F1</a>, <a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a></td></tr>
-        <tr><td class="r">2</td>
-          <td class="what"><b>Say "this tool needs your own OAuth app" instead of a raw 401 or 403</b><span>Or hide those tools on managed auth. Needs a tool-to-scope map.</span></td>
-          <td class="who" data-l="Who:">Managed-auth users of 20 Zoom and 4 HubSpot tools, then more</td>
-          <td data-l="Impact:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>High</span></td>
-          <td data-l="Effort:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s></s></i>Medium</span></td>
-          <td class="ref" data-l="Finding:"><a href="#f2">F2</a>, <a href="#f3">F3</a></td></tr>
-        <tr><td class="r">3</td>
-          <td class="what"><b>Fix the Zoom <code>role</code> example and gate new versions on it</b><span>Change <code>2</code> to <code>"editor"</code>; reject versions whose examples fail their schema.</span></td>
-          <td class="who" data-l="Who:">Agents copying examples; 40 tools have this defect</td>
-          <td data-l="Impact:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Low</span></td>
-          <td data-l="Effort:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td>
-          <td class="ref" data-l="Finding:"><a href="#f4">F4</a></td></tr>
-        <tr><td class="r">4</td>
-          <td class="what"><b>Request the whiteboard and sequence scopes in provider review</b><span>Zoom and HubSpot approve scopes, not Composio. No ETA, per #5616.</span></td>
-          <td class="who" data-l="Who:">Same users as fix 2, for good</td>
-          <td data-l="Impact:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>High</span></td>
-          <td data-l="Effort:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>Provider-gated</span></td>
-          <td class="ref" data-l="Finding:"><a href="#f2">F2</a>, <a href="#f3">F3</a></td></tr>
+        <tr><td class="n">1</td><td><b>Mark a call failed when the app says no</b><span>Then agents and your alerts can see the refusal.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td></tr>
+        <tr><td class="n">2</td><td><b>Say "this tool needs your own OAuth app" instead of a raw error</b><span>For the 20 Zoom and the HubSpot tools a managed app can't run today.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s></s></i>Medium</span></td></tr>
+        <tr><td class="n">3</td><td><b>Fix the Zoom example, and check examples before each release</b><span>So agents stop copying a value the tool rejects.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td></tr>
+        <tr><td class="n">4</td><td><b>Request the missing permissions through Zoom's and HubSpot's app review</b><span>The lasting fix, but the providers decide the timing.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>Depends on provider</span></td></tr>
       </tbody>
     </table>
+    <p class="fine">Sizes are my estimate from outside. Your team knows the code.</p>
   </section>
 
-  <div class="below">
-    <div class="sec-h"><h2 class="t">Evidence</h2><p>Every call has a raw response and a Composio log ID your team can look up.</p></div>
-
-    <article class="ev" id="f1">
-      <div class="ev-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h3>F1. Add Whiteboard Collaborator returns <code>successful: true</code> when Zoom refused it</h3><span class="ref">log_AffNCMqBQOmH</span></div>
-      <div class="io">
-        <div><h4>Sent</h4><pre>ZOOM_ADD_WHITEBOARD_COLLABORATOR
-{ "whiteboard_id": "testboard000",
-  "collaborators": [{
-    "email": "lint-test@example.com",
-    "role": "editor" }] }</pre>
-          <p class="ctl"><code>testboard000</code> is a placeholder. Zoom refused on the missing scope, not on the board.</p></div>
-        <div><h4>Composio returned (result index 1)</h4><span class="st ok">successful: true</span>
-          <p class="said-t">data: { "code": 104, "collaborators": null, "message": "Invalid access token, does not contain scopes:[whiteboard:write:collaborator:admin]" }</p>
-          <p class="ctl">Counted in <code>success_count: 1</code>. The top-level <code>false</code> comes from result index 0, which is F4.</p></div>
-      </div>
-      <div class="ev-f"><b>Precedent:</b> <a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a> (filed 8 Mar 2026): a proxied Zoom DELETE refused with code 4711 came back <code>"successful": true</code>. The triage found the missing scope; no comment addressed the flag, and it closed 21 Oct. <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">Raw response</a></div>
-    </article>
-
-    <article class="ev" id="f2">
-      <div class="ev-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h3>F2. The managed Zoom app cannot create whiteboards, and Zoom names the missing scope</h3><span class="ref">log_OyXgNv7lyXo1</span></div>
-      <div class="io">
-        <div><h4>Sent</h4><pre>ZOOM_CREATE_WHITEBOARD
-{ "name": "Tool Lint test board" }</pre>
-          <p class="ctl">Control on the same connection: <b>List meetings</b> returned <span class="st ok" style="margin:0">successful: true</span> (log_x3m1ER3QVuCs).</p></div>
-        <div><h4>Zoom returned</h4><span class="st bad">401 Unauthorized, successful: false</span>
-          <p class="said-t">"Invalid access token, does not contain scopes:[whiteboard:write:whiteboard,whiteboard:write:whiteboard:admin]"</p></div>
-      </div>
-      <div class="ev-f"><b>Scale:</b> the managed Zoom app lists 26 scopes and none are for whiteboards (checked 29 Nov and 5 Dec), so all 20 Zoom whiteboard tools lack a scope on managed auth. My 29 Nov scan had flagged this tool. <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_create_5dec.json">Raw response</a>, <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_control_5dec.json">control</a></div>
-    </article>
-
-    <article class="ev" id="f3">
-      <div class="ev-h"><img src="https://logos.composio.dev/api/hubspot" alt=""><h3>F3. My scan flags the same HubSpot sequence tools a customer reported in #5616</h3><span class="ref">#5616</span></div>
-      <div class="io">
-        <div><h4>My scan (run 29 Nov, published 3 Dec)</h4><pre>HUBSPOT_LIST_SEQUENCES
-HUBSPOT_GET_SEQUENCE
-HUBSPOT_GET_CONTACT_SEQUENCE_ENROLLMENT
-HUBSPOT_ENROLL_CONTACT_IN_SEQUENCE
-need automation.sequences.read
-(enroll also needs .enrollments.write),
-which the managed app does not request</pre></div>
-        <div><h4>Customer report, 30 Nov (#5616)</h4><span class="st bad">403 on 2 of these tools</span>
-          <p class="said-t">"This app hasn't been granted all required scopes to make this call." requiredGranularScopes: ["automation.sequences.read"]</p>
-          <p class="ctl">Composio's reply (closed 4 Dec): the scope isn't approved for the managed app yet, so use your own OAuth app; partnerships is working on more scopes, with no ETA.</p></div>
-      </div>
-      <div class="ev-f"><b>Scale:</b> the same check flags 1,439 candidate tools across 133 managed-auth toolkits. In a 36-row random sample, 25 were confirmed against provider docs, 10 were false positives and 1 was inconclusive. <a href="https://github.com/ComposioHQ/composio/issues/5616">Issue #5616</a>, <a href="index.html#hubspot">HubSpot in Scope Health</a></div>
-    </article>
-
-    <article class="ev" id="f4">
-      <div class="ev-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h3>F4. A Zoom tool rejects the example in its own schema</h3><span class="ref">log_AffNCMqBQOmH</span></div>
-      <div class="io">
-        <div><h4>Sent (the tool's own example)</h4><pre>collaborators[0].role = 2</pre></div>
-        <div><h4>Composio returned (result index 0)</h4><span class="st bad">400 validation error</span>
-          <p class="said-t">"Input should be 'owner', 'co_owner', 'editor', 'commenter' or 'viewer' on parameter `collaborators.0.role`"</p></div>
-      </div>
-      <div class="ev-f"><b>Scale:</b> the description still says "0=Owner, 1=Co-owner, 2=Editor". A schema self-check across all 120,659 tools finds 40 like this (<a href="https://composio-tool-lint.cf-hub.workers.dev/#zoom">Tool Lint</a>). <a href="https://github.com/techi101/composio-tool-lint/blob/main/live/zoom_role_runs.json">Raw response</a> (same call as F1)</div>
-    </article>
-
-    <div class="two">
-      <section aria-labelledby="next">
-        <h2 class="t" id="next">What I would run every week</h2>
-        <p class="lead">A proposal for the health-of-supply number: three checks, each with a target, run weekly and on every new toolkit version.</p>
-        <ol class="metrics">
-          <li><b>False-success rate per toolkit, target 0</b><p>A small fixed set of safe calls that must fail. Count how many come back <code>successful: true</code>. F1 would be the first fixture.</p></li>
-          <li><b>Scope-blocked tools per managed app</b><p>Tools whose required scope the managed app lacks, rechecked when either side changes. The output is partnerships' scope request list and fix 2's hide list.</p></li>
-          <li><b>Examples that fail their own schema, target 0</b><p>Run as a gate on each new tool version, so F4-type defects never ship.</p></li>
-        </ol>
-      </section>
-      <section aria-labelledby="faq">
-        <h2 class="t" id="faq">Questions you might check</h2>
-        <dl class="faq">
-          <dt>Is this just a missing-scope problem?</dt>
-          <dd>The scope is the trigger; the flag is the bug. Create Whiteboard got the same kind of refusal and correctly returned <code>successful: false</code>.</dd>
-          <dt>Did the scan predict #5616?</dt>
-          <dd>It ran on 29 Nov, a day before the report, but I published it on 3 Dec. Read it as a match, not a timestamped prediction.</dd>
-          <dt>What did you get wrong?</dt>
-          <dd>My schema check said Outlook List Places rejects its example "room". Live, Composio mapped it to microsoft.graph.room, so I downgraded it.</dd>
-          <dt>Anything weaker?</dt>
-          <dd>Outlook List To Do lists returned 401 while List messages worked on the same connection (Graph request id 6c995530-69d8-4e64-9e35-099c23bdeba6). Graph names no scope, so this fits the missing Tasks scope but does not prove it.</dd>
-        </dl>
-      </section>
-    </div>
+  <div class="two">
+    <section class="s" aria-labelledby="weekly">
+      <h2 class="t" id="weekly">What I'd run every week</h2>
+      <p class="sub">So problems like this are caught before a customer finds them.</p>
+      <ul class="checks">
+        <li><b>Calls that should fail but say success</b>A small set of safe calls that must be refused. Target: zero marked successful.</li>
+        <li><b>Tools blocked by a missing permission</b>For each managed app. This becomes the list of permissions to request.</li>
+        <li><b>Tool examples that fail their own rules</b>Checked on every new tool version. Target: zero.</li>
+      </ul>
+    </section>
+    <section class="s" aria-labelledby="care">
+      <h2 class="t" id="care">Where I'm less sure</h2>
+      <p class="sub">Read these before quoting any number.</p>
+      <ul class="checks">
+        <li><b>Outlook To Do is weaker evidence</b>Listing To Do lists was refused while reading mail worked. That fits a missing permission, but Microsoft doesn't name it.</li>
+        <li><b>I got one wrong</b>I flagged Outlook's "room" example as rejected. Live, Composio accepted it, so I downgraded it.</li>
+        <li><b>A match, not a prediction</b>The permission scan ran on 29 Nov, a day before the HubSpot report, but I published it on 3 Dec.</li>
+      </ul>
+    </section>
   </div>
+
+  <section class="s" id="evidence" aria-labelledby="ev-t">
+    <h2 class="t" id="ev-t">Evidence</h2>
+    <p class="sub">Every live call has a raw response and a Composio log ID your team can look up.</p>
+    <table class="ev">
+      <thead><tr><th>What it shows</th><th>Source</th><th>Composio log</th></tr></thead>
+      <tbody>
+        <tr><td>Add Whiteboard Collaborator: Zoom refused, Composio said success</td><td><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">Raw response</a></td><td class="l">log_AffNCMqBQOmH</td></tr>
+        <tr><td>Create Whiteboard: same refusal, correctly marked failed</td><td><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_create_5dec.json">Raw response</a></td><td class="l">log_OyXgNv7lyXo1</td></tr>
+        <tr><td>List meetings on the same connection worked</td><td><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_control_5dec.json">Raw response</a></td><td class="l">log_x3m1ER3QVuCs</td></tr>
+        <tr><td>Zoom tool rejects its own example</td><td><a href="https://github.com/techi101/composio-tool-lint/blob/main/live/zoom_role_runs.json">Raw response</a></td><td class="l">log_AffNCMqBQOmH</td></tr>
+        <tr><td>Same pattern reported in March</td><td><a href="https://github.com/ComposioHQ/composio/issues/2863">Issue #2863</a></td><td class="l"></td></tr>
+        <tr><td>HubSpot customer report and Composio's reply</td><td><a href="https://github.com/ComposioHQ/composio/issues/5616">Issue #5616</a></td><td class="l"></td></tr>
+        <tr><td>Full scans: every managed app, and all 120,659 tool schemas</td><td><a href="index.html">Scope Health</a>, <a href="https://composio-tool-lint.cf-hub.workers.dev">Tool Lint</a></td><td class="l"></td></tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary>The Zoom reply, word for word</summary>
+      <div class="dbody">
+        <div class="panes">
+          <div class="pane told"><h4>What the agent was told</h4><pre>"successful": true</pre></div>
+          <div class="pane said"><h4>What Zoom said, inside the same result</h4><pre>"code": 104,
+"message": "Invalid access token, does not contain scopes:[whiteboard:write:collaborator:admin]",
+"collaborators": null</pre></div>
+        </div>
+        <p>The call returned two results. This is the second one (result index 1), counted in <code>success_count: 1</code>. The first was the rejected example, which is why the call's top-level flag reads false. Create Whiteboard got a 401 for the same reason and returned <code>successful: false</code>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The example Zoom's tool rejects</summary>
+      <div class="dbody">
+        <p style="margin-top:0">The description says "0=Owner, 1=Co-owner, 2=Editor", so the example sends <code>role = 2</code>. The tool answers: "Input should be 'owner', 'co_owner', 'editor', 'commenter' or 'viewer'". Fix: change <code>2</code> to <code>"editor"</code>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How accurate the permission scan is</summary>
+      <div class="dbody">
+        <p style="margin-top:0">The check flags 1,439 candidate tools across 133 managed-auth toolkits. In a 36-row random sample, 25 were confirmed against provider docs, 10 were false positives and 1 was inconclusive. For HubSpot it flags four sequence tools; the customer in #5616 hit a 403 on two of them.</p>
+      </div>
+    </details>
+  </section>
 </main>
-<footer><div class="wrap"><span>By Nitesh Yadav. Independent work, not affiliated with Composio.</span><span>Full scans: <a href="index.html">Scope Health</a> (every managed app) and <a href="https://composio-tool-lint.cf-hub.workers.dev">Tool Lint</a> (all 120,659 tool schemas)</span></div></footer>
+
+<footer><div class="wrap"><span>By Nitesh Kumar Yadav. Independent work, not affiliated with Composio.</span><span><a href="https://github.com/techi101/composio-scope-health/tree/main/validation">All raw responses on GitHub</a></span></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var steps=[].slice.call(document.querySelectorAll('#steps li'));
+  var nodes=[].slice.call(document.querySelectorAll('.node'));
+  var packet=document.getElementById('packet'), lit=document.getElementById('lit');
+  var now=document.getElementById('now'), btn=document.getElementById('replay');
+  var X=[12.5,37.5,62.5,87.5], timers=[];
+  function flag(n,on){var e=document.getElementById('fl'+n); if(e) e.classList.toggle('show',on);}
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function nowText(i){
+    var li=steps[i], dir=li.querySelector('.dir').textContent;
+    var msg=li.querySelector('.msg').textContent.trim(), note=li.querySelector('.note');
+    if(i===3) msg='No. This app has no whiteboard permission.';
+    now.innerHTML='<small>Step '+(i+1)+' of 6. '+dir+'</small><p'+(note||i===3?' class="bad"':'')+'></p>';
+    now.querySelector('p').textContent=msg+(note?' '+note.textContent.split('.')[0]+'.':'');
+    if(i===4) now.querySelector('p').textContent='successful: true. But Zoom said no.';
+    if(i===5) now.querySelector('p').textContent='"Done, they’ve been added." Nothing was added.';
+  }
+  function show(i,instant){
+    var li=steps[i], f=+li.dataset.f, t=+li.dataset.t, c=li.dataset.c||'';
+    steps.forEach(function(s,k){s.classList.toggle('wait',k>i);s.classList.toggle('cur',k===i);});
+    nodes.forEach(function(n,k){n.classList.toggle('on',k===f||k===t);n.classList.remove('no');});
+    if(i>=3) nodes[3].classList.add('no');
+    flag(3,i>=3); flag(2,i>=4); flag(1,i>=5);
+    packet.className='packet '+c; lit.className='lit'+(c==='red'?' red':'');
+    packet.style.transition='none'; lit.style.transition='none';
+    packet.style.left=X[f]+'%'; packet.style.opacity=1;
+    lit.style.left=Math.min(X[f],X[t])+'%'; lit.style.width='0%'; lit.style.opacity=1;
+    if(t<f){lit.style.left=X[f]+'%';}
+    void packet.offsetWidth;
+    packet.style.transition=''; lit.style.transition='';
+    var go=function(){packet.style.left=X[t]+'%';lit.style.left=Math.min(X[f],X[t])+'%';lit.style.width=Math.abs(X[t]-X[f])+'%';};
+    if(instant) {packet.style.transition='none';lit.style.transition='none';go();} else requestAnimationFrame(go);
+    nowText(i);
+  }
+  function finalState(){
+    clear(); steps.forEach(function(s){s.classList.remove('wait','cur');});
+    show(5,true); steps[5].classList.remove('cur');
+  }
+  function play(){
+    clear();
+    if(reduce.matches){finalState();return;}
+    steps.forEach(function(s){s.classList.add('wait');s.classList.remove('cur');});
+    nodes.forEach(function(n){n.classList.remove('on','no');}); flag(1,false);flag(2,false);flag(3,false);
+    packet.style.opacity=0; lit.style.opacity=0;
+    steps.forEach(function(_,i){timers.push(setTimeout(function(){show(i);},300+i*1900));});
+    timers.push(setTimeout(function(){steps.forEach(function(s){s.classList.remove('wait','cur');});},300+6*1900));
+  }
+  btn.addEventListener('click',play);
+  if(reduce.matches){finalState();}
+  else{
+    steps.forEach(function(s){s.classList.add('wait');});
+    var started=false;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;play();io.disconnect();}});},{threshold:.45});
+    io.observe(document.getElementById('flow'));
+  }
+})();
+</script>
 </body>
 </html>
