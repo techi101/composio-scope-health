@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Findings</title>
+<meta name="description" content="Four tool calls run through Composio's managed Zoom and Outlook connections on 5 Dec 2026, with what came back and the fix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f6f6f6; --surface:#fff; --ink:#0f0f0f; --ink-2:#55555c; --ink-3:#8b8b93;
+  --rule:#e2e2e2; --rule-2:#cfcfd4; --blue:#0007cd; --blue-soft:#eef0ff;
+  --ok:#0b7a57; --ok-soft:#e5f8f1; --bad:#c42b2b; --bad-soft:#fdeeee; --warn:#8a5a00; --warn-soft:#fff6e0;
+  --sans:Geist,ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+code{font-family:var(--mono);font-size:.88em;background:var(--blue-soft);padding:0 4px}
+.top{background:var(--surface);border-bottom:1px solid var(--rule)}
+.top-in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.glyph{width:20px;height:20px;background:var(--blue);display:grid;place-items:center}
+.glyph i{width:8px;height:8px;background:#fff}
+.top small{color:var(--ink-3);font-size:13px}
+main{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:0;max-width:30ch}
+.lede{color:var(--ink-2);margin:10px 0 24px;max-width:68ch}
+.call{background:var(--surface);border:1px solid var(--rule);margin:0 0 16px}
+.call-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.call-h img{width:28px;height:28px;flex:none}
+.call-h h2{font-size:17px;font-weight:600;margin:0;line-height:1.3}
+.call-h .n{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.io > div{padding:14px 16px;min-width:0}
+.io > div + div{border-left:1px solid var(--rule)}
+.io h3{font-size:12.5px;font-weight:500;color:var(--ink-3);margin:0 0 8px}
+pre{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.st{display:inline-block;font:500 12.5px var(--mono);padding:2px 7px;margin-bottom:8px}
+.st.bad{color:var(--bad);background:var(--bad-soft)}
+.st.ok{color:var(--ok);background:var(--ok-soft)}
+.st.warn{color:var(--warn);background:var(--warn-soft)}
+.said{font:12.5px/1.6 var(--mono);color:var(--bad);overflow-wrap:anywhere;margin:0}
+.ctl{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
+.why{border-top:1px solid var(--rule);padding:12px 16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;font-size:14px}
+.why b{font-weight:600}
+.why .ev{font-size:13px;color:var(--ink-2)}
+.note{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;font-size:14px;color:var(--ink-2)}
+.note b{color:var(--ink)}
+footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--ink-3);font-size:13px}
+@media (max-width:700px){
+  .io{grid-template-columns:minmax(0,1fr)}
+  .io > div + div{border-left:0;border-top:1px solid var(--rule)}
+  .why{grid-template-columns:minmax(0,1fr)}
+  .call-h .n{display:none}
+  h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="glyph"><i></i></span>Live Findings</div>
+  <small>Run 5 Dec 2026 through Composio Connect</small>
+</div></header>
+
+<main>
+  <h1>Four calls through Composio's managed Zoom and Outlook apps, and what came back</h1>
+  <p class="lede">I connected my own test accounts through Composio's managed OAuth apps and ran these tools. Each card shows what was sent, the exact response, and the smallest fix. Raw responses are linked under each one.</p>
+
+  <article class="call">
+    <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>Add Whiteboard Collaborator says it worked when Zoom refused it</h2><span class="n">1</span></div>
+    <div class="io">
+      <div><h3>Sent</h3><pre>ZOOM_ADD_WHITEBOARD_COLLABORATOR
+{ "whiteboard_id": "testboard000",
+  "collaborators": [{ "email": "lint-test@example.com",
+                      "role": "editor" }] }</pre></div>
+      <div><h3>Composio returned</h3><span class="st warn">successful: true</span>
+        <p class="said">data: { "code": 104, "collaborators": null,
+"message": "Invalid access token, does not contain scopes:[whiteboard:write:collaborator:admin]" }</p></div>
+    </div>
+    <div class="why">
+      <b>Why it matters</b><span>An agent reads <code>successful: true</code> and tells its user the collaborator was added. Nothing happened.</span>
+      <b>Fix</b><span>Treat a Zoom body with an error <code>code</code> as a failure (<code>successful: false</code>), and add the whiteboard scopes to the managed Zoom app.</span>
+      <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">live_run_zoom_collab_5dec.json</a> (result index 1) · Composio log log_AffNCMqBQOmH</span>
+    </div>
+  </article>
+
+  <article class="call">
+    <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>The managed Zoom app cannot create whiteboards</h2><span class="n">2</span></div>
+    <div class="io">
+      <div><h3>Sent</h3><pre>ZOOM_CREATE_WHITEBOARD
+{ "name": "Tool Lint test board" }</pre>
+        <p class="ctl">Control on the same connection: <b>List meetings</b> returned 200.</p></div>
+      <div><h3>Zoom returned</h3><span class="st bad">401 Unauthorized</span>
+        <p class="said">"Invalid access token, does not contain scopes:[whiteboard:write:whiteboard,whiteboard:write:whiteboard:admin]"</p></div>
+    </div>
+    <div class="why">
+      <b>Why it matters</b><span>The managed Zoom app grants 26 scopes and none are whiteboard scopes, so every whiteboard tool fails for users on managed auth. My static scan had flagged exactly this scope.</span>
+      <b>Fix</b><span>Request <code>whiteboard:write:whiteboard</code> (and the read and collaborator scopes) on the managed Zoom app, or hide whiteboard tools on managed auth until it does.</span>
+      <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_create_5dec.json">live_run_zoom_create_5dec.json</a> · <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_control_5dec.json">control</a> · <a href="index.html#zoom">Zoom in Scope Health</a></span>
+    </div>
+  </article>
+
+  <article class="call">
+    <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>Composio rejects the example in Zoom's own schema</h2><span class="n">3</span></div>
+    <div class="io">
+      <div><h3>Sent (the tool's own example value)</h3><pre>ZOOM_ADD_WHITEBOARD_COLLABORATOR
+collaborators[0].role = 2</pre>
+        <p class="ctl">The schema's example is <code>2</code> and its description says "2=Editor", but its enum is <code>owner, co_owner, editor, commenter, viewer</code>.</p></div>
+      <div><h3>Composio returned</h3><span class="st bad">validation error</span>
+        <p class="said">"Invalid request data provided - Input should be 'owner', 'co_owner', 'editor', 'commenter' or 'viewer' on parameter `collaborators.0.role`"</p></div>
+    </div>
+    <div class="why">
+      <b>Why it matters</b><span>An agent that copies the example fails before the call reaches Zoom. The same check found 40 tools whose example or description contradicts their own schema.</span>
+      <b>Fix</b><span>Change the example to <code>"editor"</code> and the description to the enum words.</span>
+      <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-tool-lint/blob/main/live/zoom_role_runs.json">zoom_role_runs.json</a> · <a href="https://composio-tool-lint.cf-hub.workers.dev/#zoom">Tool Lint</a></span>
+    </div>
+  </article>
+
+  <article class="call">
+    <div class="call-h"><img src="https://logos.composio.dev/api/outlook" alt=""><h2>The managed Outlook app cannot read To Do lists</h2><span class="n">4</span></div>
+    <div class="io">
+      <div><h3>Sent</h3><pre>OUTLOOK_LIST_TO_DO_LISTS
+{ }</pre>
+        <p class="ctl">Control on the same connection: <b>List messages</b> returned 200.</p></div>
+      <div><h3>Microsoft Graph returned</h3><span class="st bad">401 Unauthorized</span>
+        <p class="said">GET /v1.0/me/todo/lists
+{"error":{"code":"UnknownError","message":""}}</p></div>
+    </div>
+    <div class="why">
+      <b>Why it matters</b><span>Mail works, To Do does not. Graph's error names no scope, so this is consistent with the missing Tasks scope rather than proof of it (personal Microsoft account). The managed Outlook app lists 12 scopes, none for Tasks.</span>
+      <b>Fix</b><span>Add <code>Tasks.ReadWrite</code> to the managed Outlook app (users can consent to it themselves), which covers 10 To Do and Planner tools.</span>
+      <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_todo_5dec.json">live_run_todo_5dec.json</a> · Graph request id 6c995530-69d8-4e64-9e35-099c23bdeba6</span>
+    </div>
+  </article>
+
+  <div class="note"><b>One I got wrong, corrected live:</b> my schema check said Outlook List Places would reject its own example <code>"room"</code>. In the live run Composio mapped it to <code>microsoft.graph.room</code> before calling Graph, so I moved it from "blocks a call" to "misleading" on the Tool Lint page.</div>
+</main>
+<footer>By Nitesh Yadav. Independent work, not affiliated with Composio. Full scans: <a href="index.html">Scope Health</a> (every managed app) and <a href="https://composio-tool-lint.cf-hub.workers.dev">Tool Lint</a> (all 120,659 tool schemas).</footer>
+</body>
+</html>
