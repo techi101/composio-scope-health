@@ -3,148 +3,329 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Live Findings</title>
-<meta name="description" content="Live calls through Composio's managed apps on 5 Dec 2026: a provider refusal reported as successful: true, a scope gap a customer hit, and the fix for each.">
+<title>Silent Success Readout</title>
+<meta name="description" content="Live calls through Composio managed auth on 5 Dec 2026: a Zoom refusal reported as successful: true, a scope gap a customer already hit (#5616), and four fixes ranked by impact and effort.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --canvas:#f6f6f6; --surface:#fff; --ink:#0f0f0f; --ink-2:#55555c; --ink-3:#8b8b93;
-  --rule:#e2e2e2; --rule-2:#cfcfd4; --blue:#0007cd; --blue-soft:#eef0ff;
-  --ok:#0b7a57; --ok-soft:#e5f8f1; --bad:#c42b2b; --bad-soft:#fdeeee; --warn:#8a5a00; --warn-soft:#fff6e0;
+  --bg:#fff; --panel:#fafafa; --ink:#000; --ink-2:#4b4b53; --ink-3:#7c7c86;
+  --rule:#e8e8ec; --rule-2:#d6d6dc; --blue:#0007cd; --blue-soft:#f0f1ff;
+  --red:#c4261d; --red-soft:#fff3f2; --green:#0a7a4f; --green-soft:#effaf5; --amber:#8a5a00;
   --sans:Geist,ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--canvas);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--blue);text-underline-offset:2px}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-code{font-family:var(--mono);font-size:.88em;background:var(--blue-soft);padding:0 4px}
-.top{background:var(--surface);border-bottom:1px solid var(--rule)}
-.top-in{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600}
-.glyph{width:20px;height:20px;background:var(--blue);display:grid;place-items:center}
-.glyph i{width:8px;height:8px;background:#fff}
-.top small{color:var(--ink-3);font-size:13px}
-main{max-width:980px;margin:0 auto;padding:28px 20px 48px}
-h1{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:0;max-width:30ch}
-.lede{color:var(--ink-2);margin:10px 0 24px;max-width:68ch}
-.call{background:var(--surface);border:1px solid var(--rule);margin:0 0 16px}
-.call-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--rule)}
-.call-h img{width:28px;height:28px;flex:none}
-.call-h h2{font-size:17px;font-weight:600;margin:0;line-height:1.3}
-.call-h .n{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--blue);text-decoration:underline;text-decoration-color:#0007cd55;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+code,.m{font-family:var(--mono);font-size:.86em;letter-spacing:-.01em}
+code{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:0 4px;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+/* top bar */
+.bar{border-bottom:1px solid var(--rule);position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(6px);z-index:5}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:48px;gap:16px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-3);min-width:0}
+.crumb a{color:var(--ink-3);text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.crumb b{color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{width:18px;height:18px;border-radius:4px;background:var(--blue);display:grid;place-items:center;flex:none}
+.mark i{width:7px;height:7px;background:#fff;border-radius:1px}
+.bar nav{display:flex;gap:20px;font-size:14px}
+.bar nav a{color:var(--ink-2);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+
+/* head */
+.head{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:48px;padding:24px 0 14px;align-items:start}
+h1{font-size:32px;line-height:1.18;font-weight:600;letter-spacing:-.025em;margin:0 0 12px;max-width:22ch}
+h1 code{font-size:.84em;font-weight:500;border:1px solid var(--rule-2);background:var(--panel);color:var(--ink);padding:0 6px;border-radius:6px;white-space:nowrap}
+.bluf{font-size:16px;line-height:1.55;color:var(--ink-2);margin:0;max-width:62ch}
+.bluf strong{color:var(--ink);font-weight:500}
+.props{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.props li{font-size:13px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:2px 10px 2px 8px;display:flex;align-items:center;gap:6px}
+.props li span{color:var(--ink-3)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+
+.impact{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.impact li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.impact img{width:22px;height:22px;margin-top:1px;border-radius:5px}
+.impact b{font-weight:600;display:block;font-size:15px;line-height:1.4}
+.impact p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
+
+/* the exhibit */
+.exhibit{border:1px solid var(--rule-2);border-radius:10px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 #0000000a}
+.ex-h{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--rule);font-size:13.5px}
+.ex-h img{width:18px;height:18px;border-radius:4px}
+.ex-h .m{font-size:12.5px;color:var(--ink)}
+.ex-h .run{margin-left:auto;color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pane{padding:14px 14px 16px;min-width:0}
+.pane + .pane{border-left:1px solid var(--rule)}
+.pane h2{font-size:13px;font-weight:500;color:var(--ink-2);margin:0 0 10px}
+.pane.told{background:var(--green-soft)}
+.pane.said{background:var(--red-soft)}
+.big{font:600 19px/1.25 var(--mono);letter-spacing:-.02em;margin:0 0 10px;overflow-wrap:anywhere}
+.told .big{color:var(--green)}
+.said .big{color:var(--red)}
+.pane pre{margin:0;font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
+.pane pre em{font-style:normal;color:var(--ink)}
+.ex-f{padding:11px 14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-2);line-height:1.5}
+.ex-f .m{color:var(--ink)}
+
+/* fixes */
+.sec{padding:4px 0 8px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 10px}
+h2.t{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:0}
+.sec-h p{margin:0;font-size:13.5px;color:var(--ink-3)}
+table.fix{width:100%;border-collapse:collapse;font-size:14px}
+.fix th{font-weight:500;color:var(--ink-3);font-size:13px;text-align:left;padding:6px 12px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+.fix td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+.fix td.r{font:600 14px var(--mono);color:var(--blue);width:36px}
+.fix td.what{width:45%}
+.fix td.ref{width:96px}
+.fix td.what b{font-weight:600;display:block}
+.fix td.what span{color:var(--ink-2);font-size:13.5px}
+.fix td.who{color:var(--ink-2)}
+.lvl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
+.lvl i{display:inline-flex;gap:2px}
+.lvl i s{width:5px;height:11px;border-radius:1px;background:var(--rule-2)}
+.lvl i s.on{background:var(--ink)}
+.fix .sub{display:block;color:var(--ink-3);font-size:12.5px;font-weight:400;margin-top:2px;white-space:normal}
+.fix .ref{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+
+/* below the fold */
+.below{border-top:1px solid var(--rule);margin-top:28px;padding-top:28px}
+.ev{border:1px solid var(--rule);border-radius:10px;margin:0 0 14px;overflow:hidden}
+.ev-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.ev-h img{width:20px;height:20px;border-radius:4px;flex:none}
+.ev-h h3{font-size:15.5px;font-weight:600;margin:0;line-height:1.35}
+.ev-h .ref{margin-left:auto;font:12.5px var(--mono);color:var(--ink-3);white-space:nowrap}
 .io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.io > div{padding:14px 16px;min-width:0}
+.io > div{padding:12px 16px;min-width:0}
 .io > div + div{border-left:1px solid var(--rule)}
-.io h3{font-size:12.5px;font-weight:500;color:var(--ink-3);margin:0 0 8px}
-pre{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
-.st{display:inline-block;font:500 12.5px var(--mono);padding:2px 7px;margin-bottom:8px}
-.st.bad{color:var(--bad);background:var(--bad-soft)}
-.st.ok{color:var(--ok);background:var(--ok-soft)}
-.st.warn{color:var(--warn);background:var(--warn-soft)}
-.said{font:12.5px/1.6 var(--mono);color:var(--bad);overflow-wrap:anywhere;margin:0}
-.ctl{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
-.why{border-top:1px solid var(--rule);padding:12px 16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;font-size:14px}
-.why b{font-weight:600}
-.why .ev{font-size:13px;color:var(--ink-2)}
-.note{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;font-size:14px;color:var(--ink-2)}
-.note b{color:var(--ink)}
-footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--ink-3);font-size:13px}
-@media (max-width:700px){
-  .io{grid-template-columns:minmax(0,1fr)}
-  .io > div + div{border-left:0;border-top:1px solid var(--rule)}
-  .why{grid-template-columns:minmax(0,1fr)}
-  .call-h .n{display:none}
-  .top small{display:none}
-  h1{font-size:22px}
+.io h4{font-size:13px;font-weight:500;color:var(--ink-3);margin:0 0 6px}
+.io pre{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.st{display:inline-block;font:500 12.5px var(--mono);padding:1px 7px;border-radius:4px;margin-bottom:6px}
+.st.bad{color:var(--red);background:var(--red-soft)}
+.st.ok{color:var(--green);background:var(--green-soft)}
+.said-t{font:12.5px/1.6 var(--mono);color:var(--red);overflow-wrap:anywhere;margin:0}
+.ctl{font-size:13.5px;color:var(--ink-2);margin:8px 0 0}
+.ev-f{border-top:1px solid var(--rule);padding:10px 16px;font-size:13.5px;color:var(--ink-2);background:var(--panel)}
+.ev-f b{color:var(--ink);font-weight:600}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:36px}
+.metrics{margin:0;padding:0;list-style:none;counter-reset:m}
+.metrics li{padding:12px 0;border-top:1px solid var(--rule)}
+.metrics b{display:block;font-weight:600}
+.metrics p{margin:3px 0 0;font-size:14px;color:var(--ink-2)}
+.lead{font-size:14.5px;color:var(--ink-2);margin:0 0 12px;max-width:60ch}
+.faq{margin:0}
+.faq dt{font-weight:600;padding-top:12px;border-top:1px solid var(--rule)}
+.faq dd{margin:3px 0 12px;font-size:14px;color:var(--ink-2)}
+
+footer{border-top:1px solid var(--rule);margin-top:40px}
+footer .wrap{padding-top:18px;padding-bottom:36px;font-size:13px;color:var(--ink-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:1100px){
+  .head{grid-template-columns:minmax(0,1fr);gap:28px}
+  .exhibit{max-width:640px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .bar nav{display:none}
+  .head{padding:22px 0 20px}
+  h1{font-size:25px}
+  .bluf{font-size:15px}
+  .panes,.io{grid-template-columns:minmax(0,1fr)}
+  .pane + .pane,.io > div + div{border-left:0;border-top:1px solid var(--rule)}
+  .ex-h .run{display:none}
+  .sec-h{display:block}
+  .sec-h p{margin-top:4px}
+  table.fix,.fix tbody,.fix tr,.fix td{display:block;width:auto}
+  .fix thead{display:none}
+  .fix tr{border-bottom:1px solid var(--rule);padding:12px 0 12px 34px;position:relative}
+  .fix td{border:0;padding:2px 0}
+  .fix td.r{position:absolute;left:0;top:12px}
+  .fix td.what{width:auto;margin-bottom:4px}
+  .fix td[data-l]::before{content:attr(data-l) " ";color:var(--ink-3);font:13px var(--sans)}
+  .fix td.who{font-size:13.5px}
+  .ev-h .ref{display:none}
+  .two{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .exhibit{animation:rise .5s cubic-bezier(.2,.7,.2,1) both .1s}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <div class="brand"><span class="glyph"><i></i></span>Live Findings</div>
-  <small>Live calls 5 Dec 2026 through Composio Connect, my own test accounts</small>
+<header class="bar"><div class="wrap">
+  <div class="crumb"><span class="mark" aria-hidden="true"><i></i></span><a href="index.html">Scope Health</a><span aria-hidden="true">/</span><b>Live readout, 5 Dec 2026</b></div>
+  <nav aria-label="Related"><a href="index.html">Scope Health</a><a href="https://composio-tool-lint.cf-hub.workers.dev">Tool Lint</a><a href="https://github.com/techi101/composio-scope-health/tree/main/validation">Raw responses</a></nav>
 </div></header>
 
-<main>
-  <h1>Composio reports some provider refusals as successful: true</h1>
-  <p class="lede">Reported in March (<a href="https://github.com/ComposioHQ/composio/issues/2863">issue #2863</a>: a proxied Zoom DELETE refused for a missing scope came back <code>"successful": true</code>; Composio's reply fixed the scope, not the flag) and seen again on 5 Dec in my own run below. If repairs and dashboards trigger on errors, these never raise one, and an agent that trusts the flag can tell its user the action worked.</p>
+<main class="wrap">
+  <section class="head">
+    <div>
+      <h1>Composio reports some provider refusals as <code>successful: true</code></h1>
+      <p class="bluf">An agent that trusts the flag tells its user the action worked, and if alerts and repairs fire on errors, these calls never fire them. <strong>First reported on Zoom in March (<a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a>), reproduced on 5 Dec.</strong></p>
+      <ul class="impact" aria-label="Impact">
+        <li><img src="https://logos.composio.dev/api/zoom" alt="Zoom"><div><b>Agents are told a refused call worked</b><p>Add Whiteboard Collaborator came back <code>successful: true</code> over Zoom's code 104 refusal. <a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a> was closed on the scope, not the flag.</p></div></li>
+        <li><img src="https://logos.composio.dev/api/zoom" alt="Zoom"><div><b>All 20 Zoom whiteboard tools lack a scope on managed auth</b><p>The managed app lists 26 scopes, none for whiteboards. Create Whiteboard got a 401; List meetings worked on the same connection.</p></div></li>
+        <li><img src="https://logos.composio.dev/api/hubspot" alt="HubSpot"><div><b>A customer already hit this class of gap</b><p><a href="https://github.com/ComposioHQ/composio/issues/5616">#5616</a>, 30 Nov: "none of our connected users can list sequences". My scope scan flags these tools (four in all).</p></div></li>
+      </ul>
+    </div>
 
-  <article class="call">
-    <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>Add Whiteboard Collaborator returns successful: true when Zoom refused it</h2><span class="n">1</span></div>
-    <div class="io">
-      <div><h3>Sent</h3><pre>ZOOM_ADD_WHITEBOARD_COLLABORATOR
+    <div>
+    <figure class="exhibit" style="margin:0" aria-label="One tool result from log_AffNCMqBQOmH">
+      <div class="ex-h"><img src="https://logos.composio.dev/api/zoom" alt=""><span class="m">ZOOM_ADD_WHITEBOARD_COLLABORATOR</span><span class="run">result index 1</span></div>
+      <div class="panes">
+        <div class="pane told">
+          <h2>What the agent was told</h2>
+          <p class="big">"successful": true</p>
+<pre>response: {
+  <em>"successful": true</em>,
+  "data": { ... }
+}</pre>
+        </div>
+        <div class="pane said">
+          <h2>What Zoom actually said</h2>
+          <p class="big">"code": 104</p>
+<pre>"message": "<em>Invalid access token, does not contain scopes:<wbr>[whiteboard:<wbr>write:<wbr>collaborator:<wbr>admin]</em>",
+"collaborators": null</pre>
+        </div>
+      </div>
+      <figcaption class="ex-f">Both sides are the same tool result. Composio log <span class="m">log_AffNCMqBQOmH</span>, <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">raw response</a>. The same refusal on Create Whiteboard came back <code>successful: false</code>, so this is one tool's handling, not Zoom.</figcaption>
+    </figure>
+      <ul class="props" aria-label="Readout details">
+        <li><i class="dot" aria-hidden="true"></i>Reproduced live</li>
+        <li><span>Run</span>5 Dec 2026</li>
+        <li><span>Via</span>Composio Connect, my own test accounts</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="fixes">
+    <div class="sec-h"><h2 class="t" id="fixes">Fixes, ranked by impact for the effort</h2><p>Effort is my estimate from outside; your team knows the code.</p></div>
+    <table class="fix">
+      <thead><tr><th>#</th><th>Fix</th><th>Who it helps</th><th>Impact</th><th>Effort</th><th>Finding</th></tr></thead>
+      <tbody>
+        <tr><td class="r">1</td>
+          <td class="what"><b>Mark a call failed when the provider body carries an error code</b><span>Non-2xx, or a provider error <code>code</code>, sets <code>successful: false</code>. F1 is the test.</span></td>
+          <td class="who" data-l="Who:">Every agent that trusts the flag; anything alerting on errors</td>
+          <td data-l="Impact:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>High</span></td>
+          <td data-l="Effort:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td>
+          <td class="ref" data-l="Finding:"><a href="#f1">F1</a>, <a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a></td></tr>
+        <tr><td class="r">2</td>
+          <td class="what"><b>Say "this tool needs your own OAuth app" instead of a raw 401 or 403</b><span>Or hide those tools on managed auth. Needs a tool-to-scope map.</span></td>
+          <td class="who" data-l="Who:">Managed-auth users of 20 Zoom and 4 HubSpot tools, then more</td>
+          <td data-l="Impact:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>High</span></td>
+          <td data-l="Effort:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s></s></i>Medium</span></td>
+          <td class="ref" data-l="Finding:"><a href="#f2">F2</a>, <a href="#f3">F3</a></td></tr>
+        <tr><td class="r">3</td>
+          <td class="what"><b>Fix the Zoom <code>role</code> example and gate new versions on it</b><span>Change <code>2</code> to <code>"editor"</code>; reject versions whose examples fail their schema.</span></td>
+          <td class="who" data-l="Who:">Agents copying examples; 40 tools have this defect</td>
+          <td data-l="Impact:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Low</span></td>
+          <td data-l="Effort:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td>
+          <td class="ref" data-l="Finding:"><a href="#f4">F4</a></td></tr>
+        <tr><td class="r">4</td>
+          <td class="what"><b>Request the whiteboard and sequence scopes in provider review</b><span>Zoom and HubSpot approve scopes, not Composio. No ETA, per #5616.</span></td>
+          <td class="who" data-l="Who:">Same users as fix 2, for good</td>
+          <td data-l="Impact:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>High</span></td>
+          <td data-l="Effort:"><span class="lvl"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>Provider-gated</span></td>
+          <td class="ref" data-l="Finding:"><a href="#f2">F2</a>, <a href="#f3">F3</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="below">
+    <div class="sec-h"><h2 class="t">Evidence</h2><p>Every call has a raw response and a Composio log ID your team can look up.</p></div>
+
+    <article class="ev" id="f1">
+      <div class="ev-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h3>F1. Add Whiteboard Collaborator returns <code>successful: true</code> when Zoom refused it</h3><span class="ref">log_AffNCMqBQOmH</span></div>
+      <div class="io">
+        <div><h4>Sent</h4><pre>ZOOM_ADD_WHITEBOARD_COLLABORATOR
 { "whiteboard_id": "testboard000",
   "collaborators": [{
     "email": "lint-test@example.com",
     "role": "editor" }] }</pre>
-        <p class="ctl"><code>testboard000</code> is a placeholder ID; Zoom refused on the missing scope, not on the board.</p></div>
-      <div><h3>Composio returned</h3><span class="st warn">successful: true</span>
-        <p class="said">data: { "code": 104, "collaborators": null,
-"message": "Invalid access token, does not contain scopes:[whiteboard:write:collaborator:admin]" }</p></div>
-    </div>
-    <div class="why">
-      <b>Why it matters</b><span>Zoom refused with code 104, yet this tool returned <code>successful: true</code>. The same refusal on Create Whiteboard (card 3) came back <code>successful: false</code>, so the problem is in this tool's handling, not in Zoom.</span>
-      <b>Fix</b><span>Mark a call failed when the provider returns a non-2xx status or an error <code>code</code> in the body. Add this call as a regression test.</span>
-      <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">raw response</a> (result index 1; the top-level false comes from result 0, card 4. Result 1 is successful: true and counted in success_count: 1) · log ID from my account: log_AffNCMqBQOmH (Composio can look it up) · 5 Dec 2026</span>
-    </div>
-  </article>
+          <p class="ctl"><code>testboard000</code> is a placeholder. Zoom refused on the missing scope, not on the board.</p></div>
+        <div><h4>Composio returned (result index 1)</h4><span class="st ok">successful: true</span>
+          <p class="said-t">data: { "code": 104, "collaborators": null, "message": "Invalid access token, does not contain scopes:[whiteboard:write:collaborator:admin]" }</p>
+          <p class="ctl">Counted in <code>success_count: 1</code>. The top-level <code>false</code> comes from result index 0, which is F4.</p></div>
+      </div>
+      <div class="ev-f"><b>Precedent:</b> <a href="https://github.com/ComposioHQ/composio/issues/2863">#2863</a> (filed 8 Mar 2026): a proxied Zoom DELETE refused with code 4711 came back <code>"successful": true</code>. The triage found the missing scope; no comment addressed the flag, and it closed 21 Oct. <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">Raw response</a></div>
+    </article>
 
-  <article class="call">
-    <div class="call-h"><img src="https://logos.composio.dev/api/hubspot" alt=""><h2>My scan flags the same HubSpot sequence tools a customer reported in #5616</h2><span class="n">2</span></div>
-    <div class="io">
-      <div><h3>My scan (run 29 Nov; repo published 3 Dec)</h3><pre>HUBSPOT_LIST_SEQUENCES
+    <article class="ev" id="f2">
+      <div class="ev-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h3>F2. The managed Zoom app cannot create whiteboards, and Zoom names the missing scope</h3><span class="ref">log_OyXgNv7lyXo1</span></div>
+      <div class="io">
+        <div><h4>Sent</h4><pre>ZOOM_CREATE_WHITEBOARD
+{ "name": "Tool Lint test board" }</pre>
+          <p class="ctl">Control on the same connection: <b>List meetings</b> returned <span class="st ok" style="margin:0">successful: true</span> (log_x3m1ER3QVuCs).</p></div>
+        <div><h4>Zoom returned</h4><span class="st bad">401 Unauthorized, successful: false</span>
+          <p class="said-t">"Invalid access token, does not contain scopes:[whiteboard:write:whiteboard,whiteboard:write:whiteboard:admin]"</p></div>
+      </div>
+      <div class="ev-f"><b>Scale:</b> the managed Zoom app lists 26 scopes and none are for whiteboards (checked 29 Nov and 5 Dec), so all 20 Zoom whiteboard tools lack a scope on managed auth. My 29 Nov scan had flagged this tool. <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_create_5dec.json">Raw response</a>, <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_control_5dec.json">control</a></div>
+    </article>
+
+    <article class="ev" id="f3">
+      <div class="ev-h"><img src="https://logos.composio.dev/api/hubspot" alt=""><h3>F3. My scan flags the same HubSpot sequence tools a customer reported in #5616</h3><span class="ref">#5616</span></div>
+      <div class="io">
+        <div><h4>My scan (run 29 Nov, published 3 Dec)</h4><pre>HUBSPOT_LIST_SEQUENCES
 HUBSPOT_GET_SEQUENCE
 HUBSPOT_GET_CONTACT_SEQUENCE_ENROLLMENT
 HUBSPOT_ENROLL_CONTACT_IN_SEQUENCE
 need automation.sequences.read
 (enroll also needs .enrollments.write),
 which the managed app does not request</pre></div>
-      <div><h3>Customer report, 30 Nov 2026 (#5616)</h3><span class="st bad">403 (reported on 2 of these tools)</span>
-        <p class="said">"This app hasn't been granted all required scopes to make this call." requiredGranularScopes: ["automation.sequences.read"]</p>
-        <p class="ctl">Composio's reply (4 Dec, issue closed): the scope isn't approved for the managed app yet, so use your own OAuth app; partnerships is working on more scopes, with no ETA.</p></div>
-    </div>
-    <div class="why">
-      <b>Why it matters</b><span>The same check flags 1,439 candidate tools across managed apps (25 of 35 decidable rows confirmed against provider docs in a 36-row random sample), so gaps like this can be found before customers hit them.</span>
-      <b>Fix</b><span>Scopes need the provider's approval, so request them through the provider's review, and until then hide those tools on managed auth or return "this tool needs your own OAuth app" instead of a raw 403.</span>
-      <b>Evidence</b><span class="ev"><a href="https://github.com/ComposioHQ/composio/issues/5616">issue #5616</a> · <a href="index.html#hubspot">HubSpot in Scope Health</a></span>
-    </div>
-  </article>
+        <div><h4>Customer report, 30 Nov (#5616)</h4><span class="st bad">403 on 2 of these tools</span>
+          <p class="said-t">"This app hasn't been granted all required scopes to make this call." requiredGranularScopes: ["automation.sequences.read"]</p>
+          <p class="ctl">Composio's reply (closed 4 Dec): the scope isn't approved for the managed app yet, so use your own OAuth app; partnerships is working on more scopes, with no ETA.</p></div>
+      </div>
+      <div class="ev-f"><b>Scale:</b> the same check flags 1,439 candidate tools across 133 managed-auth toolkits. In a 36-row random sample, 25 were confirmed against provider docs, 10 were false positives and 1 was inconclusive. <a href="https://github.com/ComposioHQ/composio/issues/5616">Issue #5616</a>, <a href="index.html#hubspot">HubSpot in Scope Health</a></div>
+    </article>
 
-  <article class="call">
-    <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>The managed Zoom app cannot create whiteboards, and Zoom names the missing scope</h2><span class="n">3</span></div>
-    <div class="io">
-      <div><h3>Sent</h3><pre>ZOOM_CREATE_WHITEBOARD
-{ "name": "Tool Lint test board" }</pre>
-        <p class="ctl">Control on the same connection: <b>List meetings</b> returned 200 (log_x3m1ER3QVuCs).</p></div>
-      <div><h3>Zoom returned</h3><span class="st bad">401 Unauthorized</span>
-        <p class="said">"Invalid access token, does not contain scopes:[whiteboard:write:whiteboard,whiteboard:write:whiteboard:admin]"</p></div>
-    </div>
-    <div class="why">
-      <b>Why it matters</b><span>The managed Zoom app lists 26 scopes, none for whiteboards (checked 29 Nov and 5 Dec), so all 20 Zoom whiteboard tools lack a scope on managed auth. I ran two. My 29 Nov scan flagged ZOOM_CREATE_WHITEBOARD for whiteboard:write:whiteboard.</span>
-      <b>Fix</b><span>Request the whiteboard scopes in the managed Zoom app's next Marketplace review; until approved, hide whiteboard tools on managed auth or point users to their own OAuth app.</span>
-      <b>Evidence</b><span class="ev"><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_create_5dec.json">raw response</a> · <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_control_5dec.json">control</a> · 5 Dec 2026</span>
-    </div>
-  </article>
+    <article class="ev" id="f4">
+      <div class="ev-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h3>F4. A Zoom tool rejects the example in its own schema</h3><span class="ref">log_AffNCMqBQOmH</span></div>
+      <div class="io">
+        <div><h4>Sent (the tool's own example)</h4><pre>collaborators[0].role = 2</pre></div>
+        <div><h4>Composio returned (result index 0)</h4><span class="st bad">400 validation error</span>
+          <p class="said-t">"Input should be 'owner', 'co_owner', 'editor', 'commenter' or 'viewer' on parameter `collaborators.0.role`"</p></div>
+      </div>
+      <div class="ev-f"><b>Scale:</b> the description still says "0=Owner, 1=Co-owner, 2=Editor". A schema self-check across all 120,659 tools finds 40 like this (<a href="https://composio-tool-lint.cf-hub.workers.dev/#zoom">Tool Lint</a>). <a href="https://github.com/techi101/composio-tool-lint/blob/main/live/zoom_role_runs.json">Raw response</a> (same call as F1)</div>
+    </article>
 
-  <article class="call">
-    <div class="call-h"><img src="https://logos.composio.dev/api/zoom" alt=""><h2>Composio's Zoom tool rejects the example in its own schema</h2><span class="n">4</span></div>
-    <div class="io">
-      <div><h3>Sent (the tool's own example)</h3><pre>collaborators[0].role = 2</pre></div>
-      <div><h3>Composio returned</h3><span class="st bad">validation error</span>
-        <p class="said">"Input should be 'owner', 'co_owner', 'editor', 'commenter' or 'viewer' on parameter `collaborators.0.role`"</p></div>
+    <div class="two">
+      <section aria-labelledby="next">
+        <h2 class="t" id="next">What I would run every week</h2>
+        <p class="lead">A proposal for the health-of-supply number: three checks, each with a target, run weekly and on every new toolkit version.</p>
+        <ol class="metrics">
+          <li><b>False-success rate per toolkit, target 0</b><p>A small fixed set of safe calls that must fail. Count how many come back <code>successful: true</code>. F1 would be the first fixture.</p></li>
+          <li><b>Scope-blocked tools per managed app</b><p>Tools whose required scope the managed app lacks, rechecked when either side changes. The output is partnerships' scope request list and fix 2's hide list.</p></li>
+          <li><b>Examples that fail their own schema, target 0</b><p>Run as a gate on each new tool version, so F4-type defects never ship.</p></li>
+        </ol>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 class="t" id="faq">Questions you might check</h2>
+        <dl class="faq">
+          <dt>Is this just a missing-scope problem?</dt>
+          <dd>The scope is the trigger; the flag is the bug. Create Whiteboard got the same kind of refusal and correctly returned <code>successful: false</code>.</dd>
+          <dt>Did the scan predict #5616?</dt>
+          <dd>It ran on 29 Nov, a day before the report, but I published it on 3 Dec. Read it as a match, not a timestamped prediction.</dd>
+          <dt>What did you get wrong?</dt>
+          <dd>My schema check said Outlook List Places rejects its example "room". Live, Composio mapped it to microsoft.graph.room, so I downgraded it.</dd>
+          <dt>Anything weaker?</dt>
+          <dd>Outlook List To Do lists returned 401 while List messages worked on the same connection (Graph request id 6c995530-69d8-4e64-9e35-099c23bdeba6). Graph names no scope, so this fits the missing Tasks scope but does not prove it.</dd>
+        </dl>
+      </section>
     </div>
-    <div class="why">
-      <b>Fix</b><span>Change the example to <code>"editor"</code>, and the description's "0=Owner, 1=Co-owner, 2=Editor" to the enum words. A schema self-check across all 120,659 tools finds 40 like this (<a href="https://composio-tool-lint.cf-hub.workers.dev/#zoom">Tool Lint</a>). Evidence: <a href="https://github.com/techi101/composio-tool-lint/blob/main/live/zoom_role_runs.json">raw response</a> (same call as card 1, result index 0), log ID from my account: log_AffNCMqBQOmH.</span>
-    </div>
-  </article>
-
-  <div class="note"><b>What I would run weekly:</b> (1) false-success rate per toolkit, from a small set of safe failing calls; (2) tools whose required scope the managed app lacks, rechecked when either side changes; (3) schema examples that fail their own schema, as a gate on each new tool version.</div>
-  <div class="note" style="margin-top:12px"><b>Also seen, weaker evidence:</b> Outlook <i>List To Do lists</i> returned 401 while <i>List messages</i> worked on the same connection (Graph request id 6c995530-69d8-4e64-9e35-099c23bdeba6). Graph's error names no scope, so it is consistent with the missing Tasks scope rather than proof. <b>One I got wrong:</b> my schema check said Outlook List Places rejects its example "room"; live, Composio mapped it to microsoft.graph.room, so I downgraded it.</div>
+  </div>
 </main>
-<footer>By Nitesh Yadav. Independent work, not affiliated with Composio. Full scans: <a href="index.html">Scope Health</a> (every managed app) and <a href="https://composio-tool-lint.cf-hub.workers.dev">Tool Lint</a> (all 120,659 tool schemas).</footer>
+<footer><div class="wrap"><span>By Nitesh Yadav. Independent work, not affiliated with Composio.</span><span>Full scans: <a href="index.html">Scope Health</a> (every managed app) and <a href="https://composio-tool-lint.cf-hub.workers.dev">Tool Lint</a> (all 120,659 tool schemas)</span></div></footer>
 </body>
 </html>

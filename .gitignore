@@ -7,3 +7,4 @@ site_shell/index_v1_backup.html
 *.env
 .env*
 __pycache__/
+site_shell/live_v1_backup.html
