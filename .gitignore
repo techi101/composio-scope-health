@@ -8,3 +8,9 @@ site_shell/index_v1_backup.html
 .env*
 __pycache__/
 site_shell/live_v1_backup.html
+video/vo/
+video/raw/
+video/frames/
+video/*.mp4
+video/*.jpg
+video/*.png

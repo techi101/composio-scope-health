@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough for Composio</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A narrated walkthrough, under two minutes: a Zoom refusal Composio reports as successful: true, the scope gaps behind it, and the ranked fixes.">
+<meta property="og:title" content="Walkthrough: Composio reports some provider refusals as successful: true">
+<meta property="og:image" content="https://composio-scope-health.cf-hub.workers.dev/walkthrough/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#f6f6f6;--surface:#fff;--ink:#0f0f0f;--ink-2:#55555c;--ink-3:#8b8b93;--rule:#e2e2e2;--blue:#0007cd;--blue-soft:#eef0ff;
+  --sans:Geist,ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{background:var(--surface);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.glyph{width:20px;height:20px;background:var(--blue);display:grid;place-items:center}
+.glyph i{width:8px;height:8px;background:#fff}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{color:var(--ink-2);text-decoration:none}
+.top nav a:hover{color:var(--blue)}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:0;max-width:34ch}
+.lede{color:var(--ink-2);margin:8px 0 20px;max-width:70ch}
+.player{background:#0f0f0f;border:1px solid var(--rule)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0f0f0f}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink-3);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:28px}
+.box{background:var(--surface);border:1px solid var(--rule);padding:16px 18px}
+.box h2{font-size:15px;font-weight:600;margin:0 0 10px}
+ol.tr{margin:0;padding-left:20px;color:var(--ink-2);font-size:14px}
+ol.tr li{margin:0 0 8px}
+ol.tr .t{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-right:6px}
+.links a{display:block;padding:8px 0;border-top:1px solid var(--rule);text-decoration:none;font-size:14px}
+.links a:first-of-type{border-top:0}
+.links small{display:block;color:var(--ink-3);font-size:12.5px}
+.note{font-size:13px;color:var(--ink-3);margin-top:14px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.top nav{display:none}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="glyph"><i></i></span>Walkthrough for Composio</div>
+  <nav><a href="../live">Live readout</a><a href="../">Scope Health</a><a href="https://composio-tool-lint.cf-hub.workers.dev">Tool Lint</a></nav>
+</div></header>
+<main>
+  <h1>Composio reports some provider refusals as successful: true</h1>
+  <p class="lede">A walkthrough, under two minutes, of what I reproduced through Composio's managed Zoom app, the scope gaps behind it, and the fixes ranked by impact for the effort.</p>
+  <div class="player">
+    <video controls preload="metadata" poster="poster.jpg" playsinline>
+      <source src="walkthrough.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="walkthrough.mp4">Download it</a>.
+    </video>
+  </div>
+  <p class="meta"><span>1 min 42 s, captions burned in</span><span>Recorded 5 Dec 2026 from the live pages</span><span>Narrated with an AI clone of my own voice</span></p>
+
+  <div class="grid">
+    <section class="box" aria-labelledby="tr-h">
+      <h2 id="tr-h">Transcript</h2>
+      <ol class="tr">
+        <li><span class="t">0:04</span>Hi Jeevesh, I'm Nitesh. Before our call, I ran Composio's managed apps the way your customers do, and checked what came back.</li>
+        <li><span class="t">0:14</span>On Zoom, Add Whiteboard Collaborator returned successful: true. But Zoom had actually refused the call, with error code 104.</li>
+        <li><span class="t">0:22</span>So an agent would tell its user the collaborator was added, when nothing happened. The same pattern was reported in March, in issue #2863.</li>
+        <li><span class="t">0:35</span>The refusal comes from a missing scope. The managed Zoom app lists 26 scopes, none for whiteboards, so all 20 whiteboard tools are affected.</li>
+        <li><span class="t">0:48</span>My scope scan looks for gaps like this across every managed app. It flags the same HubSpot tools a customer reported in issue #5616.</li>
+        <li><span class="t">1:02</span>I also checked all 120,000 tool schemas. 40 tools show agents an example their own schema rejects. Live, Composio rejected Zoom's own example.</li>
+        <li><span class="t">1:17</span>Here are the fixes, ranked by impact for the effort. The first is small: mark a call failed when the provider's response carries an error code.</li>
+        <li><span class="t">1:28</span>And the checks I would run every week: false-success rate, scope gaps, and schema examples.</li>
+        <li><span class="t">1:37</span>Happy to walk through all of it on our call. Thank you, Jeevesh.</li>
+      </ol>
+    </section>
+    <aside class="box links" aria-label="Pages in the video">
+      <h2>Pages in the video</h2>
+      <a href="../live">Live readout<small>The finding, impact, ranked fixes and evidence</small></a>
+      <a href="../#zoom">Scope Health<small>Every managed app's scopes against its tools' needs</small></a>
+      <a href="https://composio-tool-lint.cf-hub.workers.dev/#zoom">Tool Lint<small>All 120,659 tool schemas checked against themselves</small></a>
+      <p class="note">Every claim links to a raw response or a public issue on the readout page.</p>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

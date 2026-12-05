@@ -1,0 +1,11 @@
+[
+ "Hi Jeevesh, I'm Nitesh. Before our call, I ran Composio's managed apps the way your customers do, and checked what came back.",
+ "On Zoom, Add Whiteboard Collaborator returned successful true. But Zoom had actually refused the call, with error code one zero four.",
+ "So an agent would tell its user the collaborator was added, when nothing happened. The same pattern was reported in March, in issue twenty eight sixty three.",
+ "The refusal comes from a missing scope. The managed Zoom app lists twenty six scopes, and none of them are for whiteboards. So all twenty whiteboard tools are affected.",
+ "My scope scan looks for gaps like this across every managed app. It flags the same HubSpot sequence tools that a customer reported in issue five six one six.",
+ "I also checked all one hundred and twenty thousand tool schemas. Forty tools show agents an example that their own schema rejects. Live, Composio rejected Zoom's own example.",
+ "Here are the fixes, ranked by impact for the effort. The first fix is small: mark a call as failed when the provider's response carries an error code.",
+ "And these are the checks I would run every week: the false success rate, scope gaps, and schema examples.",
+ "Happy to walk through all of it on our call. Thank you, Jeevesh."
+]
