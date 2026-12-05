@@ -19,7 +19,9 @@
 
 **Live proof (5 Dec 2026).** Through Composio Connect's managed Outlook connection on a personal Microsoft account: `OUTLOOK_LIST_TO_DO_LISTS` returned **401 Unauthorized** from `GET https://graph.microsoft.com/v1.0/me/todo/lists` (Graph request id `6c995530-69d8-4e64-9e35-099c23bdeba6`), while `OUTLOOK_LIST_MESSAGES` on the same connection returned 200. The token works; the Tasks permission is missing, as the scan predicted. Raw response: `validation/live_run_todo_5dec.json`.
 
-**Limits.** This is a static check using public metadata; only the Outlook To Do gap has been run live so far. If a managed app is registered with more scopes than Composio publishes, some gaps aren't real. See `FINDINGS.md` and the "How sure is this" section on the live page.
+**Live proof, Zoom (5 Dec 2026).** Through Composio Connect's managed Zoom connection: `ZOOM_CREATE_WHITEBOARD` returned **401** with Zoom's own message "Invalid access token, does not contain scopes:[whiteboard:write:whiteboard,...]", the exact scope the scan flagged; `ZOOM_LIST_MEETINGS` on the same connection returned 200. `ZOOM_ADD_WHITEBOARD_COLLABORATOR` failed for its predicted scope too (`whiteboard:write:collaborator`), but Composio reported it as `successful: true` with Zoom's error in the body, a silent failure an agent would trust. Raw responses: `validation/live_run_zoom_*_5dec.json`.
+
+**Limits.** This is a static check using public metadata; only the Outlook To Do and Zoom whiteboard gaps have been run live so far. If a managed app is registered with more scopes than Composio publishes, some gaps aren't real. See `FINDINGS.md` and the "How sure is this" section on the live page.
 
 ## How it works
 

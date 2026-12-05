@@ -86,6 +86,7 @@ button{font:inherit;color:inherit}
 .grants li.ok::before{background:var(--grant) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--grant)}
 .grants li.no{color:var(--deny)}
 .grants li .id{flex:1;min-width:0;overflow-wrap:anywhere}
+.grants li > span{min-width:0;overflow-wrap:anywhere}
 .grants li .tag{flex:none;font-size:12px;color:var(--deny)}
 .grants li.no:first-of-type{}
 .grants li.no{border-top:0}
@@ -155,7 +156,8 @@ footer a{color:var(--ink-2)}
 }
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 .liverun{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line, #e5e5e5);border-left:3px solid #0007CD;background:#f5f6ff;font-size:14px}
-.liverun p{margin:6px 0 0}
+.liverun p{margin:6px 0 0;overflow-wrap:anywhere}
+.liverun{min-width:0;overflow-wrap:anywhere}
 .liverun .code{font-family:"Geist Mono",ui-monospace,monospace;color:#b42318}
 .liverun .meta{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:#666;overflow-wrap:anywhere}
 </style>
@@ -314,8 +316,9 @@ footer a{color:var(--ink-2)}
       t.live ? h("div", { class: "liverun", role: "note" },
         h("b", {}, "Ran live on " + t.live.date + " through Composio's managed " + t.name + " connection"),
         h("p", {}, t.live.failed.name + " (" + t.live.failed.tool + ") returned ", h("span", { class: "code" }, String(t.live.failed.status) + " Unauthorized"),
-          " from Microsoft Graph. " + t.live.control.name + " on the same connection returned " + t.live.control.status + ", so the account and token work; only the Tasks permission is missing."),
-        h("p", { class: "meta" }, t.live.failed.url + " · Graph request id " + t.live.failed.request_id + " · Composio log " + t.live.log_id)) : null,
+          " from " + t.live.provider + (t.live.said ? ": “" + t.live.said + "”" : "") + ". " + t.live.control.name + " on the same connection returned " + t.live.control.status + ", so the account and token work; only the " + t.live.missing + " permission is missing."),
+        t.live.extra ? h("p", {}, t.live.extra) : null,
+        h("p", { class: "meta" }, t.live.failed.url + (t.live.failed.request_id ? " · request id " + t.live.failed.request_id : "") + " · Composio log " + t.live.log_id)) : null,
       h("div", { class: "split" }, consent, refused));
   }
 

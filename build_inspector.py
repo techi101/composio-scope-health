@@ -16,6 +16,19 @@ LIVE = {
                    "request_id": "6c995530-69d8-4e64-9e35-099c23bdeba6"},
         "control": {"tool": "OUTLOOK_LIST_MESSAGES", "name": "List messages", "status": 200},
         "log_id": "log_HCDeCqOTKLZU",
+        "provider": "Microsoft Graph", "said": "",
+        "missing": "Tasks",
+    },
+    "zoom": {
+        "date": "5 Dec 2026",
+        "failed": {"tool": "ZOOM_CREATE_WHITEBOARD", "name": "Create whiteboard", "status": 401,
+                   "url": "POST https://api.zoom.us/v2/whiteboards", "request_id": ""},
+        "control": {"tool": "ZOOM_LIST_MEETINGS", "name": "List meetings", "status": 200},
+        "log_id": "log_x3m1ER3QVuCs",
+        "provider": "Zoom",
+        "said": "Invalid access token, does not contain scopes:[whiteboard:write:whiteboard,whiteboard:write:whiteboard:admin]",
+        "missing": "whiteboard",
+        "extra": "Add whiteboard collaborator also fails for the predicted scope (whiteboard:write:collaborator), but Composio reports it as successful: true with Zoom's error in the body, so an agent believes the collaborator was added.",
     },
 }
 out = []
