@@ -273,7 +273,7 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
         <li data-f="1" data-t="0" data-c="green"><div><span class="dir">The agent answers you</span><span class="msg">Done, they've been added.</span><span class="note">Nothing was added.</span></div></li>
       </ol>
     </div>
-    <figcaption class="flow-f">Steps 3 to 5 are a real call I ran on 5 Dec 2026 (Composio log <code>log_AffNCMqBQOmH</code>, <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">raw response</a>). Steps 1, 2 and 6 show what an agent that trusts the reply would do.</figcaption>
+    <figcaption class="flow-f">Steps 3 to 5 are a real call I ran on its own on 6 Dec 2026: the whole reply reads <code>successful: true</code>, no error (Composio log <code>log_DlZ-kuvvTFuA</code>, <a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_single_6dec.json">raw response</a>). Steps 1, 2 and 6 show what an agent that trusts the reply would do.</figcaption>
   </figure>
 
   <section class="s" id="built" aria-labelledby="built-t">
@@ -285,7 +285,7 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
         <div class="card-b">
           <h3>Scope Health</h3>
           <p>For every Composio-managed app, compares the permissions each tool needs with the permissions the app actually asks for. A gap means the tool will be refused for every user on that app.</p>
-          <ul class="nums"><li><b>133</b> managed apps checked</li><li><b>1,439</b> tools flagged, Zoom and HubSpot among them</li></ul>
+          <ul class="nums"><li><b>133</b> managed apps checked</li><li><b>1,439</b> tools flagged (about 70% confirmed in a sample), Zoom and HubSpot among them</li></ul>
           <span class="go">Open Scope Health</span>
         </div>
       </a>
@@ -345,7 +345,7 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
     <table class="ev">
       <thead><tr><th>What it shows</th><th>Source</th><th>Composio log</th></tr></thead>
       <tbody>
-        <tr><td>Add Whiteboard Collaborator: Zoom refused, Composio said success</td><td><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_5dec.json">Raw response</a></td><td class="l">log_AffNCMqBQOmH</td></tr>
+        <tr><td>Add Whiteboard Collaborator: Zoom refused, Composio said success</td><td><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_collab_single_6dec.json">Raw response</a> (6 Dec, single call)</td><td class="l">log_DlZ-kuvvTFuA</td></tr>
         <tr><td>Create Whiteboard: same refusal, correctly marked failed</td><td><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_create_5dec.json">Raw response</a></td><td class="l">log_OyXgNv7lyXo1</td></tr>
         <tr><td>List meetings on the same connection worked</td><td><a href="https://github.com/techi101/composio-scope-health/blob/main/validation/live_run_zoom_control_5dec.json">Raw response</a></td><td class="l">log_x3m1ER3QVuCs</td></tr>
         <tr><td>Zoom tool rejects its own example</td><td><a href="https://github.com/techi101/composio-tool-lint/blob/main/live/zoom_role_runs.json">Raw response</a></td><td class="l">log_AffNCMqBQOmH</td></tr>
@@ -364,7 +364,7 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
 "message": "Invalid access token, does not contain scopes:[whiteboard:write:collaborator:admin]",
 "collaborators": null</pre></div>
         </div>
-        <p>The call returned two results. This is the second one (result index 1), counted in <code>success_count: 1</code>. The first was the rejected example, which is why the call's top-level flag reads false. Create Whiteboard got a 401 for the same reason and returned <code>successful: false</code>.</p>
+        <p>Run on its own on 6 Dec: the whole reply reads <code>successful: true</code>, <code>error: null</code>, <code>success_count: 1</code>, <code>error_count: 0</code>, with Zoom's refusal inside the data. (The same result appeared on 5 Dec inside a batch with the rejected example.) Create Whiteboard got a 401 for the same missing permission and correctly returned <code>successful: false</code>.</p>
       </div>
     </details>
     <details>

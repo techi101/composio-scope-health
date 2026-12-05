@@ -1,0 +1,13 @@
+{
+ "jsonrpc": "2.0",
+ "id": 3,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"successful\":true,\"data\":{\"results\":[{\"response\":{\"successful\":true,\"data\":{\"code\":104,\"collaborators\":null,\"message\":\"Invalid access token, does not contain scopes:[whiteboard:write:collaborator:admin]\"}},\"tool_slug\":\"ZOOM_ADD_WHITEBOARD_COLLABORATOR\",\"index\":0}],\"total_count\":1,\"success_count\":1,\"error_count\":0},\"error\":null,\"log_id\":\"log_DlZ-kuvvTFuA\"}"
+   }
+  ],
+  "isError": false
+ }
+}
