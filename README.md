@@ -4,7 +4,7 @@
 
 **Live:** https://composio-scope-health.cf-hub.workers.dev
 
-**The problem.** A Composio toolkit can use a Composio-managed OAuth app, so users connect without registering their own app. A tool on that toolkit only works if the managed app requests the scope the tool needs. If the scope isn't requested, the user's token doesn't have it and the provider refuses the call with a 403.
+**The problem.** A Composio toolkit can use a Composio-managed OAuth app, so users connect without registering their own app. A tool on that toolkit only works if the managed app requests the scope the tool needs. If the scope isn't requested, the user's token doesn't have it and the provider refuses the call (401 or 403).
 
 **The result.** I compared every tool's declared scopes against the scopes its managed app can request, across all 133 managed toolkits (16,421 tools, scan of 29 Nov 2026). **1,439 tools in 58 toolkits need a normal user scope the managed app doesn't list.** Examples:
 
@@ -17,7 +17,9 @@
 
 **How sure.** I hand-checked 36 random rows against provider API docs: 25 confirmed, 10 false positives, 1 inconclusive. That's 71% of the 35 rows that could be decided. After fixing the rules behind the false positives it's 86%, but that number is optimistic because the same rows taught the fixes. See `VALIDATION.md`.
 
-**Limits.** This is a static check using public metadata. No account was connected and no tool was run. If a managed app is registered with more scopes than Composio publishes, some gaps aren't real. See `FINDINGS.md` and the "How sure is this" section on the live page.
+**Live proof (5 Dec 2026).** Through Composio Connect's managed Outlook connection on a personal Microsoft account: `OUTLOOK_LIST_TO_DO_LISTS` returned **401 Unauthorized** from `GET https://graph.microsoft.com/v1.0/me/todo/lists` (Graph request id `6c995530-69d8-4e64-9e35-099c23bdeba6`), while `OUTLOOK_LIST_MESSAGES` on the same connection returned 200. The token works; the Tasks permission is missing, as the scan predicted. Raw response: `validation/live_run_todo_5dec.json`.
+
+**Limits.** This is a static check using public metadata; only the Outlook To Do gap has been run live so far. If a managed app is registered with more scopes than Composio publishes, some gaps aren't real. See `FINDINGS.md` and the "How sure is this" section on the live page.
 
 ## How it works
 

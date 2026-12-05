@@ -154,6 +154,10 @@ footer a{color:var(--ink-2)}
   .top small{display:none}
 }
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.liverun{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line, #e5e5e5);border-left:3px solid #0007CD;background:#f5f6ff;font-size:14px}
+.liverun p{margin:6px 0 0}
+.liverun .code{font-family:"Geist Mono",ui-monospace,monospace;color:#b42318}
+.liverun .meta{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:#666;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -284,7 +288,7 @@ footer a{color:var(--ink-2)}
 
     const refused = h("div", { class: "refused" },
       h("h3", {}, plural(t.gap_count, "tool") + " will be refused"),
-      h("p", { class: "lead" }, "The provider answers these with 403 Forbidden. Grouped by the one scope that would fix them, biggest fix first."),
+      h("p", { class: "lead" }, "The provider refuses these calls (401 Unauthorized or 403 Forbidden, depending on the provider). Grouped by the one scope that would fix them, biggest fix first."),
       ordered.map(([key, tools], i) => {
         const isFix = key.startsWith("fix:"), scope = key.slice(4);
         const grp = h("div", { class: "grp", "data-open": i === 0 ? "true" : "false" });
@@ -306,7 +310,12 @@ footer a{color:var(--ink-2)}
       h("div", { class: "mhead" },
         h("div", { class: "ttl" }, logo(t.slug, ""), h("div", {}, h("h2", {}, t.name),
           h("p", { class: "sum" }, h("b", {}, plural(t.gap_count, "tool")), " of " + fmt(t.tools_total) + " need a scope the managed app does not request"))),
-        h("span", { class: "state " + t.status }, t.status === "confirmed" ? "Confirmed against provider docs" : "Candidate, not yet hand-checked")),
+        h("span", { class: "state " + (t.live ? "confirmed" : t.status) }, t.live ? "Confirmed by a live call" : t.status === "confirmed" ? "Confirmed against provider docs" : "Candidate, not yet hand-checked")),
+      t.live ? h("div", { class: "liverun", role: "note" },
+        h("b", {}, "Ran live on " + t.live.date + " through Composio's managed " + t.name + " connection"),
+        h("p", {}, t.live.failed.name + " (" + t.live.failed.tool + ") returned ", h("span", { class: "code" }, String(t.live.failed.status) + " Unauthorized"),
+          " from Microsoft Graph. " + t.live.control.name + " on the same connection returned " + t.live.control.status + ", so the account and token work; only the Tasks permission is missing."),
+        h("p", { class: "meta" }, t.live.failed.url + " · Graph request id " + t.live.failed.request_id + " · Composio log " + t.live.log_id)) : null,
       h("div", { class: "split" }, consent, refused));
   }
 

@@ -7,6 +7,17 @@ firm = [t for t in r["tools"] if t["status"] == "hard_gap" and t.get("tier") == 
 print("firm user gaps:", len(firm))
 by = collections.defaultdict(list)
 for t in firm: by[t["toolkit"]].append(t)
+# Live runs through Composio Connect's managed connection (validation/live_run_todo_5dec.json).
+LIVE = {
+    "outlook": {
+        "date": "5 Dec 2026",
+        "failed": {"tool": "OUTLOOK_LIST_TO_DO_LISTS", "name": "List To Do lists", "status": 401,
+                   "url": "GET https://graph.microsoft.com/v1.0/me/todo/lists",
+                   "request_id": "6c995530-69d8-4e64-9e35-099c23bdeba6"},
+        "control": {"tool": "OUTLOOK_LIST_MESSAGES", "name": "List messages", "status": 200},
+        "log_id": "log_HCDeCqOTKLZU",
+    },
+}
 out = []
 for g in d["gaps"]:
     s = g["toolkit_slug"]; k = tk[s]
@@ -20,6 +31,7 @@ for g in d["gaps"]:
         "gaps": [{"tool": t["tool"], "name": t["tool_name"], "missing": t["missing"]} for t in tools],
         "doc": g["provider_doc_url"], "toolkit_url": g.get("toolkit_url"),
         "note": (g.get("rereview_risk") or {}).get("note", ""),
+        "live": LIVE.get(s),
     })
     print(s, len(tools), g["tools_affected"])
 json.dump(out, open("site/inspector.json", "w", encoding="utf-8"), ensure_ascii=False)
