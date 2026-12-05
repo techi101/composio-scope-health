@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 import imageio_ffmpeg
 
 HERE = Path(__file__).parent
-VO = HERE / "vo"
+VO = HERE / "vo_slow"   # natural pace; see slow_vo.py
 N = len(list(VO.glob("l*.wav")))
 DUR = []
 for i in range(N):
@@ -40,7 +40,7 @@ def say(pg, html):
     i = LINE[0]; LINE[0] += 1
     pg.evaluate("""h=>{const c=document.getElementById('vocap');c.classList.remove('on');setTimeout(()=>{c.innerHTML=h;c.classList.add('on')},260)}""", html)
     MARKS.append(time.time() - T0[0] + 0.3)
-    time.sleep(DUR[i] + 0.7)
+    time.sleep(DUR[i] + 1.3)   # a real pause between sentences
 
 
 def focus(pg, selector, offset=90, dur=1.2):

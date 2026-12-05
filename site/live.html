@@ -200,6 +200,13 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
   .ev td.l{white-space:normal}
   .panes{grid-template-columns:minmax(0,1fr)}
 }
+.start{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 15px var(--sans);color:var(--blue)}
+.start .arrow{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.start .arrow{animation:none}}
+.video figcaption .open{display:block;margin-top:6px;color:var(--ink-2)}
+.fixes td span + span{margin-top:6px}
+.fixes code{font-family:var(--mono);font-size:.9em;background:var(--blue-soft, #eef0ff);padding:0 4px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -213,14 +220,20 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
     <div>
       <h1>Zoom said no. Composio told the agent it worked.</h1>
       <p class="lede">I connected my own Zoom through Composio, like a customer would, and asked it to add someone to a whiteboard. Zoom refused: a permission was missing. Composio reported success anyway, so an agent would tell its user <q>done</q> when nothing happened.</p>
-      <div class="cta"><a class="btn pri" href="#fixes">See the four fixes</a><a class="btn sec" href="#evidence">See the evidence</a></div>
+      <div class="cta"><button class="btn pri" type="button" id="watch"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="margin-right:8px"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch the 2-minute walkthrough</button><a class="btn sec" href="#fixes">See the four fixes</a></div>
     </div>
     <figure class="video" id="video">
-      <video controls preload="metadata" poster="walkthrough/poster.jpg" playsinline>
+      <p class="start"><span class="arrow" aria-hidden="true">&#8595;</span>Start here: the whole story in about 2 minutes</p>
+      <video id="vid" controls preload="metadata" poster="walkthrough/poster.jpg" playsinline>
         <source src="walkthrough/walkthrough.mp4" type="video/mp4">
         <a href="walkthrough/walkthrough.mp4">Download the walkthrough</a>
       </video>
-      <figcaption><b>The same story in under 2 minutes.</b> Captions included. Narrated with an AI clone of my own voice.</figcaption>
+      <figcaption>Captions included. Narrated with an AI clone of my own voice.
+        <span class="open">See it yourself:
+          <a href="https://composio-scope-health.cf-hub.workers.dev/#zoom">the Zoom check</a> ·
+          <a href="https://composio-scope-health.cf-hub.workers.dev/#hubspot">HubSpot</a> ·
+          <a href="https://composio-tool-lint.cf-hub.workers.dev/#zoom">every tool's examples</a> ·
+          <a href="https://github.com/techi101/composio-scope-health/tree/main/validation">raw responses</a></span></figcaption>
     </figure>
   </section>
 
@@ -269,16 +282,16 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
     <table class="fixes">
       <thead><tr><th></th><th>Fix</th><th>Size</th></tr></thead>
       <tbody>
-        <tr><td class="n">1</td><td><b>Mark a call failed when the app says no</b><span>Then agents and your alerts can see the refusal.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td></tr>
-        <tr><td class="n">2</td><td><b>Say "this tool needs your own OAuth app" instead of a raw error</b><span>For the 20 Zoom and the HubSpot tools a managed app can't run today.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s></s></i>Medium</span></td></tr>
-        <tr><td class="n">3</td><td><b>Fix the Zoom example, and check examples before each release</b><span>So agents stop copying a value the tool rejects.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td></tr>
-        <tr><td class="n">4</td><td><b>Request the missing permissions through Zoom's and HubSpot's app review</b><span>The lasting fix, but the providers decide the timing.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>Depends on provider</span></td></tr>
+        <tr><td class="n">1</td><td><b>Mark a call failed when the app says no</b><span>Today, when Zoom refuses inside its reply, this tool still returns <code>successful: true</code>. Check the reply for the app's own error (Zoom's code, for example) and return <code>successful: false</code> with Zoom's message.</span><span>Agents stop saying "done", and anything that watches for errors, including your alerts, starts seeing these calls. The call I ran becomes the first test case.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td></tr>
+        <tr><td class="n">2</td><td><b>Tell users which tools need their own OAuth app</b><span>The managed Zoom app can't run whiteboard tools, and the managed HubSpot app can't read sequences. Instead of a raw 401 or 403, show "this tool needs your own Zoom app" with the setup link, or hide these tools for managed-app connections.</span><span>The permission check already lists the affected tools for every managed app, so this can be generated, not hand-written.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s></s></i>Medium</span></td></tr>
+        <tr><td class="n">3</td><td><b>Fix the Zoom example, and check examples before each release</b><span>The Zoom tool tells agents to send the role as <code>2</code> but only accepts words like <code>editor</code>, so an agent that copies the example fails before Zoom is even called.</span><span>Change that example, then run the example check on every new tool version so the other 39 get fixed and new ones don't ship.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s></s><s></s></i>Small</span></td></tr>
+        <tr><td class="n">4</td><td><b>Request the missing permissions in Zoom's and HubSpot's app review</b><span>The lasting fix: add whiteboard access to the managed Zoom app and sequences to the managed HubSpot app, through each provider's review. Composio's reply on the HubSpot report says partnerships is already working on approvals.</span><span>The permission check turns into their request list, ranked by how many tools each permission unblocks.</span></td><td class="e"><span class="size"><i aria-hidden="true"><s class="on"></s><s class="on"></s><s class="on"></s></i>Depends on the provider</span></td></tr>
       </tbody>
     </table>
     <p class="fine">Sizes are my estimate from outside. Your team knows the code.</p>
   </section>
 
-  <div class="two">
+  <div>
     <section class="s" aria-labelledby="weekly">
       <h2 class="t" id="weekly">What I'd run every week</h2>
       <p class="sub">So problems like this are caught before a customer finds them.</p>
@@ -286,15 +299,6 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
         <li><b>Calls that should fail but say success</b>A small set of safe calls that must be refused. Target: zero marked successful.</li>
         <li><b>Tools blocked by a missing permission</b>For each managed app. This becomes the list of permissions to request.</li>
         <li><b>Tool examples that fail their own rules</b>Checked on every new tool version. Target: zero.</li>
-      </ul>
-    </section>
-    <section class="s" aria-labelledby="care">
-      <h2 class="t" id="care">Where I'm less sure</h2>
-      <p class="sub">Read these before quoting any number.</p>
-      <ul class="checks">
-        <li><b>Outlook To Do is weaker evidence</b>Listing To Do lists was refused while reading mail worked. That fits a missing permission, but Microsoft doesn't name it.</li>
-        <li><b>I got one wrong</b>I flagged Outlook's "room" example as rejected. Live, Composio accepted it, so I downgraded it.</li>
-        <li><b>A match, not a prediction</b>The permission scan ran on 29 Nov, a day before the HubSpot report, but I published it on 3 Dec.</li>
       </ul>
     </section>
   </div>
@@ -403,6 +407,10 @@ footer .wrap{padding-top:20px;padding-bottom:40px;display:flex;justify-content:s
     io.observe(document.getElementById('flow'));
   }
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('watch'),v=document.getElementById('vid');
+if(b&&v){b.addEventListener('click',function(){v.scrollIntoView({behavior:'smooth',block:'center'});try{v.play()}catch(e){}});}})();
 </script>
 </body>
 </html>
