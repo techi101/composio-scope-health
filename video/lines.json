@@ -1,11 +1,11 @@
 [
- "Hi Jeevesh, I'm Nitesh. Before our call, I ran Composio's managed apps the way your customers do, and checked what came back.",
- "On Zoom, Add Whiteboard Collaborator returned successful true. But Zoom had actually refused the call, with error code one zero four.",
- "So an agent would tell its user the collaborator was added, when nothing happened. The same pattern was reported in March, in issue twenty eight sixty three.",
- "The refusal comes from a missing scope. The managed Zoom app lists twenty six scopes, and none of them are for whiteboards. So all twenty whiteboard tools are affected.",
- "My scope scan looks for gaps like this across every managed app. It flags the same HubSpot sequence tools that a customer reported in issue five six one six.",
- "I also checked all one hundred and twenty thousand tool schemas. Forty tools show agents an example that their own schema rejects. Live, Composio rejected Zoom's own example.",
- "Here are the fixes, ranked by impact for the effort. The first fix is small: mark a call as failed when the provider's response carries an error code.",
- "And these are the checks I would run every week: the false success rate, scope gaps, and schema examples.",
- "Happy to walk through all of it on our call. Thank you, Jeevesh."
+ "Hey Jeevesh, Nitesh here. Before our call, I wanted to use Composio the way your customers actually do. So I connected my own Zoom and Outlook, and tried a few things.",
+ "And one thing really surprised me. I asked it to add someone to a Zoom whiteboard, and Composio told me it worked. But when you look at what Zoom actually sent back, Zoom had said no.",
+ "So an agent would happily tell its user, done, it's added, when nothing actually happened. And it looks like someone else ran into the same thing earlier this year.",
+ "The reason Zoom says no is a missing permission. Composio's Zoom app just doesn't ask for whiteboard access, so every whiteboard tool runs into this.",
+ "So I built a check that compares what each tool needs with what each app actually asks for. It flags the same HubSpot tools that a customer complained about.",
+ "I also checked the instructions that come with every tool. Some of them show agents an example that the tool itself rejects. Zoom's is one of them, and I confirmed it live.",
+ "The fixes are mostly small. The most important one: when the app says no, mark the call as failed, so the agent and your alerts can actually see it.",
+ "And going forward, I would run these checks every week, so problems like this get caught before a customer finds them.",
+ "I'd love to walk you through it on our call. Thanks, Jeevesh."
 ]

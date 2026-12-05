@@ -53,28 +53,28 @@ ol.tr .t{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-right:
 </div></header>
 <main>
   <h1>Composio reports some provider refusals as successful: true</h1>
-  <p class="lede">A walkthrough, under two minutes, of what I reproduced through Composio's managed Zoom app, the scope gaps behind it, and the fixes ranked by impact for the effort.</p>
+  <p class="lede">Under two minutes: what I found when I used Composio's managed Zoom app like a customer would, why it happens, and how I'd fix it.</p>
   <div class="player">
     <video controls preload="metadata" poster="poster.jpg" playsinline>
       <source src="walkthrough.mp4" type="video/mp4">
       Your browser can't play this video. <a href="walkthrough.mp4">Download it</a>.
     </video>
   </div>
-  <p class="meta"><span>1 min 42 s, captions burned in</span><span>Recorded 5 Dec 2026 from the live pages</span><span>Narrated with an AI clone of my own voice</span></p>
+  <p class="meta"><span>1 min 45 s, captions burned in</span><span>Recorded 5 Dec 2026 from the live pages</span><span>Narrated with an AI clone of my own voice</span></p>
 
   <div class="grid">
     <section class="box" aria-labelledby="tr-h">
       <h2 id="tr-h">Transcript</h2>
       <ol class="tr">
-        <li><span class="t">0:04</span>Hi Jeevesh, I'm Nitesh. Before our call, I ran Composio's managed apps the way your customers do, and checked what came back.</li>
-        <li><span class="t">0:14</span>On Zoom, Add Whiteboard Collaborator returned successful: true. But Zoom had actually refused the call, with error code 104.</li>
-        <li><span class="t">0:22</span>So an agent would tell its user the collaborator was added, when nothing happened. The same pattern was reported in March, in issue #2863.</li>
-        <li><span class="t">0:35</span>The refusal comes from a missing scope. The managed Zoom app lists 26 scopes, none for whiteboards, so all 20 whiteboard tools are affected.</li>
-        <li><span class="t">0:48</span>My scope scan looks for gaps like this across every managed app. It flags the same HubSpot tools a customer reported in issue #5616.</li>
-        <li><span class="t">1:02</span>I also checked all 120,000 tool schemas. 40 tools show agents an example their own schema rejects. Live, Composio rejected Zoom's own example.</li>
-        <li><span class="t">1:17</span>Here are the fixes, ranked by impact for the effort. The first is small: mark a call failed when the provider's response carries an error code.</li>
-        <li><span class="t">1:28</span>And the checks I would run every week: false-success rate, scope gaps, and schema examples.</li>
-        <li><span class="t">1:37</span>Happy to walk through all of it on our call. Thank you, Jeevesh.</li>
+        <li><span class="t">0:04</span>Hey Jeevesh, Nitesh here. Before our call, I wanted to use Composio the way your customers actually do. So I connected my own Zoom and Outlook, and tried a few things.</li>
+        <li><span class="t">0:15</span>And one thing really surprised me. I asked it to add someone to a Zoom whiteboard, and Composio told me it worked. But when you look at what Zoom actually sent back, Zoom had said no.</li>
+        <li><span class="t">0:26</span>So an agent would happily tell its user, done, it's added, when nothing actually happened. And it looks like someone else ran into the same thing earlier this year.</li>
+        <li><span class="t">0:39</span>The reason Zoom says no is a missing permission. Composio's Zoom app just doesn't ask for whiteboard access, so every whiteboard tool runs into this.</li>
+        <li><span class="t">0:51</span>So I built a check that compares what each tool needs with what each app actually asks for. It flags the same HubSpot tools that a customer complained about.</li>
+        <li><span class="t">1:05</span>I also checked the instructions that come with every tool. Some of them show agents an example that the tool itself rejects. Zoom's is one of them, and I confirmed it live.</li>
+        <li><span class="t">1:20</span>The fixes are mostly small. The most important one: when the app says no, mark the call as failed, so the agent and your alerts can actually see it.</li>
+        <li><span class="t">1:29</span>And going forward, I would run these checks every week, so problems like this get caught before a customer finds them.</li>
+        <li><span class="t">1:39</span>I'd love to walk you through it on our call. Thanks, Jeevesh.</li>
       </ol>
     </section>
     <aside class="box links" aria-label="Pages in the video">
