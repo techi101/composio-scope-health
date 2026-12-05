@@ -65,12 +65,14 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=["--mute-audio"])
     ctx = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=1,
                         record_video_dir=str(HERE / "raw"), record_video_size={"width": W, "height": H})
+    ctx.route("**/*.mp4", lambda r: r.abort())  # the page embeds this video; do not download it while filming
     pg = ctx.new_page()
     T0[0] = time.time()
 
     open_page(pg, SH + "/live")
     say(pg, "Hey Jeevesh, Nitesh here. Before our call, I wanted to use Composio <b>the way your customers actually do</b>. So I connected my own Zoom and Outlook, and tried a few things.")
-    focus(pg, ".exhibit", 70, 0.8)
+    focus(pg, "#flow", 20, 0.8)
+    pg.click("#replay")
     say(pg, "One thing really surprised me. I asked it to add someone to a Zoom whiteboard, and <b>Composio told me it worked.</b> But Zoom had actually said no.")
     say(pg, "So an agent would happily tell its user &ldquo;done, it's added&rdquo;, <b>when nothing actually happened.</b> Someone else ran into the same thing earlier this year.")
 
@@ -79,7 +81,7 @@ with sync_playwright() as p:
     say(pg, "The reason Zoom says no is a missing permission. <b>Composio's Zoom app doesn't ask for whiteboard access</b>, so every whiteboard tool runs into this.")
 
     open_page(pg, SH + "/live")
-    focus(pg, "#f3", 70)
+    focus(pg, "#found", 30)
     say(pg, "So I built a check that compares what each tool needs with what each app asks for. It flags <b>the same HubSpot tools a customer complained about.</b>")
 
     open_page(pg, TL + "/#zoom")
@@ -89,7 +91,7 @@ with sync_playwright() as p:
     open_page(pg, SH + "/live")
     focus(pg, "#fixes", 40)
     say(pg, "The fixes are mostly small. The most important one: <b>when the app says no, mark the call as failed</b>, so the agent and your alerts can see it.")
-    focus(pg, "#next", 40)
+    focus(pg, "#weekly", 40)
     say(pg, "And going forward, I'd run these checks every week, <b>so problems like this get caught before a customer finds them.</b>")
     clear(pg)
     pg.evaluate("window.scrollTo({top:0,behavior:'smooth'})"); time.sleep(1.0)
